@@ -90,9 +90,10 @@ jobs:
         if: steps.cmd.outputs.args != 'selftest'
         run: python main.py ${{ steps.cmd.outputs.args }}
 
-      - name: Self-test (push trigger) - live collection, report
+      - name: Self-test (push trigger) - re-apply rules, live collection, report
         if: steps.cmd.outputs.args == 'selftest'
         run: |
+          python main.py requalify
           python main.py collect --tier all --trigger push-selftest
           python main.py report daily
           python main.py status
