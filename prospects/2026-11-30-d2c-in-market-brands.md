@@ -38,9 +38,17 @@ Portfolio: https://sparkly-sorbet-2f972a.netlify.app/
 - **Signal:** hiring a Creative Strategist expected to ship at least ten creative batches a
   week, including finished ads. Listed as open; last checked 9 Nov.
   Listing: https://thecreativestrategymarketplace.com/jobs/afina-creative-strategist-d3hzkqvpnp
-- **Contact:** to find on their website or LinkedIn (not checked yet).
-- **Draft (~65 words):**
-  > Hi [Name], noticed Afina is hiring a creative strategist to ship ten-plus ad batches a week.
+- **Company:** Austin, Texas; founded 2024; sells direct from https://afina.com.
+- **Contact (checked 30 Nov):**
+  - **Best:** `partner@afina.com`. It's published on their ambassador/creator programme page
+    (https://afina.com/pages/ambassador-program) for partnership questions, so it's the closest
+    fit for a creative-production pitch. Say clearly that you're offering paid production, not
+    applying to the affiliate programme.
+  - **Fallback:** `hello@afina.com`, or the form at https://afina.com/pages/contact. These are
+    general/support inboxes ("we check this daily", reply in 1-2 business days), so only use them
+    if partner@ gets no answer.
+- **Draft (email, ~65 words). Subject: AI product films for Afina ads:**
+  > Hi Afina team, noticed Afina is hiring a creative strategist to ship ten-plus ad batches a week.
   > That's a heavy production load. I make AI product films for DTC brands: water, texture and
   > before/after moments that are hard to film well, in several hooks and formats per concept.
   > Concepts here: sparkly-sorbet-2f972a.netlify.app. Would a test spot for one of your current
@@ -48,11 +56,14 @@ Portfolio: https://sparkly-sorbet-2f972a.netlify.app/
 
 ## 3. AtlasBrands — good fit
 - **What they sell:** health and supplement products (DTC).
-- **Signal:** hiring a Creative Strategist, plus a Head of Performance Creative, to write hooks,
-  scripts and production-ready briefs for Meta, TikTok and YouTube. Listed as open; last
-  checked 6 Nov.
-  Listing: https://atlasbrands.breezy.hr/p/3d2f5da2c60b-creative-strategist
-- **Contact:** to find (not checked yet).
+- **Company:** https://www.atlasbrands.co/ says it owns and runs four DTC health and wellness
+  brands, built on direct-response creative and Meta ads. The brands aren't named on the site.
+- **Signal (checked 30 Nov):** the Creative Strategist role has **closed**, but **Head of
+  Performance Creative** and **Senior Media Buyer (Meta)** are open. They're still building out
+  paid creative. Careers: https://atlasbrands.breezy.hr/
+- **Contact:** no contact page or business email is published on their site or careers portal.
+  Use LinkedIn: find the AtlasBrands company page and its founder or marketing lead yourself, and
+  send a connection note with the draft below.
 - **Note:** supplement ads have strict claim rules. Offer visuals, not health claims.
 - **Draft (~65 words):**
   > Hi [Name], saw AtlasBrands is building out performance creative, with a strategist and a
@@ -62,13 +73,18 @@ Portfolio: https://sparkly-sorbet-2f972a.netlify.app/
   > turning one brief into a test spot?
 
 ## 4. Eucalyptus — good fit, regulated
-- **What they sell:** consumer health and wellness brands. Hiring in Sydney and Germany.
-- **Signal:** Creative Strategist (Sydney), posted 6 Nov, covering paid social, YouTube and TV
-  concepts. Listing: https://thecreativestrategymarketplace.com/jobs/eucalyptus-creative-strategist-sydney-4751729005
-- **Contact:** to find (not checked yet).
+- **What they sell:** consumer health brands (Juniper, Pilot, Kin, Software, Compound). **Now part
+  of Hims & Hers**, so bigger and slower to buy from; expect a longer process.
+- **Signal (checked 30 Nov):** Creative Strategist, Sydney, **open**. The role covers Meta,
+  TikTok and YouTube/TV scripts and asks for 6+ years' experience.
+  Listing: https://job-boards.greenhouse.io/eucalyptus/jobs/4751729005
+- **Contact:** the form at https://eucalyptus.health/contact-us, choosing the enquiry type
+  **"Media/Partnerships"**. No business email is published. When checked, the page showed a
+  "Something went wrong" message, so if the form fails, use LinkedIn (their growth or creative
+  lead) instead.
 - **Note:** regulated health advertising, so lead with visual craft and leave the claims to them.
 - **Draft (~60 words):**
-  > Hi [Name], saw Eucalyptus is hiring creative strategists across paid social, YouTube and TV.
+  > Hi Eucalyptus team, saw you're hiring creative strategists across paid social, YouTube and TV.
   > I make AI-produced product and lifestyle films. That's useful when you need many tested
   > variations without booking a shoot each time, and the claims and copy stay with your team.
   > Concepts: sparkly-sorbet-2f972a.netlify.app. Would a short test piece be worth a look?
