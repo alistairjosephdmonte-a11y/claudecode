@@ -1,0 +1,49 @@
+# Search library: BUYING INTENT + SERVICE KEYWORD (+ recency, applied per platform).
+# Each platform turns these into its own syntax (see src/discovery/queries.py).
+# Every lead records the exact query that found it.
+
+intent_terms:
+  direct: ["looking for", "need", "hiring", "seeking", "want to hire", "searching for"]
+  recommendation: ["recommend", "recommendation", "anyone know", "suggestions for", "who can make"]
+  outsourcing: ["white label", "white-label", "outsource", "production partner", "agency partner"]
+  urgent: ["urgent", "ASAP", "budget", "paid", "this week"]
+
+service_keywords:
+  core: ["AI video", "AI ads", "AI ad", "AI commercial", "AI advertising", "AI production",
+         "AI filmmaker", "AI video creator", "AI video editor", "AI UGC", "generative AI video"]
+  extended: ["AI product video", "AI animation", "AI CGI", "AI brand film", "AI creative agency",
+             "AI video agency", "AI video production", "AI content agency", "AI video freelancer",
+             "virtual influencer", "AI avatar", "AI explainer", "product animation", "cinematic AI",
+             "video localisation", "video localization", "AI TVC", "synthetic media"]
+  tools: ["Seedance", "Kling", "Veo", "Sora", "Runway", "Higgsfield"]
+  generic_video: ["video ads", "product videos", "video production", "UGC ads", "commercial", "explainer video"]
+
+# Explicit phrases searched as-is (good for HN/Bluesky full-text search).
+phrases:
+  - "looking for AI video"
+  - "need AI video"
+  - "hiring AI video"
+  - "AI video freelancer"
+  - "AI video agency"
+  - "AI advertising agency"
+  - "AI commercial"
+  - "AI UGC ads"
+  - "AI ads for"
+  - "AI filmmaker"
+  - "generative AI studio"
+  - "white label AI video"
+  - "outsource AI video"
+  - "AI video production partner"
+  - "need video ads"
+  - "need product videos"
+  - "UGC ads hiring"
+  - "video production too expensive"
+  - "product videos without a photoshoot"
+  - "recommend AI video"
+
+# Low-risk automatic expansion: terms seen in >= min_occurrences qualified leads
+# are appended to data/learned_keywords.json (never to this file) and used next run.
+auto_expand:
+  enabled: true
+  min_occurrences: 3
+  max_learned_terms: 30

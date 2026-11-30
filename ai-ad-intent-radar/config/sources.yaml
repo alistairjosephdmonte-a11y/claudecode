@@ -1,0 +1,68 @@
+# Discovery sources. Each source is independent: one failing never stops the others.
+# tier: high = every 30 min, secondary = every 2 hours (see schedules.yaml).
+# enabled: false sources are skipped. Sources needing credentials skip themselves
+# (and log the reason) when the credentials are missing.
+
+reddit:
+  enabled: true
+  tier: high
+  access: official OAuth API (application-only). Needs REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET.
+  user_agent: "ai-ad-intent-radar/0.1 (lead research; contact via repo owner)"
+  include_comments: true
+  max_results_per_query: 50
+  # Candidate communities. Run `python main.py validate-subreddits` (needs Reddit
+  # credentials) to check that each exists, is public and is active; the result is
+  # written to data/subreddit_validation.json and inactive ones are skipped.
+  subreddits:
+    - advertising
+    - marketing
+    - DigitalMarketing
+    - Entrepreneur
+    - EntrepreneurRideAlong
+    - smallbusiness
+    - startups
+    - SaaS
+    - ecommerce
+    - shopify
+    - PPC
+    - FacebookAds
+    - agency
+    - AgencyOwners
+    - videography
+    - Filmmakers
+    - forhire
+    - HireaWriter
+    - ArtificialInteligence
+    - aivideo
+    - generativeAI
+    - SideProject
+  min_subscribers: 1000
+  # Communities whose rules forbid commercial contact are kept for monitoring but
+  # their leads get recommended_channel "platform-native reply only (check rules)".
+  restrict_outreach: [ArtificialInteligence, aivideo, generativeAI]
+
+hackernews:
+  enabled: true
+  tier: high
+  access: official HN Algolia search API (no key)
+  # Monthly "Ask HN: Freelancer? Seeking freelancer?" threads: comments that start
+  # with SEEKING FREELANCER are explicit buyer posts.
+  seeking_freelancer_threads: true
+  search_stories_and_comments: true
+
+bluesky:
+  enabled: true
+  tier: secondary
+  access: official public AppView search (api.bsky.app, no key)
+  max_results_per_query: 50
+
+# Recorded limitations (checked 2026-11-30). Not collected until legitimate access exists.
+unavailable:
+  x: "X API search requires a paid plan and credentials."
+  linkedin: "No public post search API; scraping is prohibited by its terms."
+  upwork: "Public job RSS feeds were discontinued; the API requires partner approval."
+  contra: "No public API."
+  freelancer: "API requires an OAuth app; add credentials to enable a collector."
+  wellfound: "No public API; scraping prohibited."
+  ycombinator: "Only HN (above) is used; ycombinator.com directories are not scraped."
+  pullpush: "Third-party Reddit archive; data was ~6 weeks stale when checked, so it cannot provide fresh leads."

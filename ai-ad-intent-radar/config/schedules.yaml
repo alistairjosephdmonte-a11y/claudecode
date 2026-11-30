@@ -1,0 +1,14 @@
+# Reporting timezone. All stored timestamps are UTC.
+timezone: Asia/Kolkata
+
+# Implemented as GitHub Actions cron (UTC) in .github/workflows/intent-radar.yml.
+# GitHub may start scheduled runs several minutes late under load.
+jobs:
+  high_intent:      {cron_utc: "*/30 * * * *", ist: "every 30 min",           command: "collect --tier high"}
+  secondary:        {cron_utc: "15 */2 * * *", ist: "every 2 hours",          command: "collect --tier secondary"}
+  daily_report:     {cron_utc: "0 3 * * *",    ist: "08:30 daily",            command: "report daily"}
+  evening_update:   {cron_utc: "30 13 * * *",  ist: "19:00 daily",            command: "report evening"}
+  weekly_analysis:  {cron_utc: "30 3 * * 1",   ist: "Monday 09:00",           command: "report weekly"}
+  verify_open:      {cron_utc: "45 */6 * * *", ist: "every 6 hours",          command: "verify"}
+
+backfill_days: 7

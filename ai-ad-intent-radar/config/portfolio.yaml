@@ -1,0 +1,32 @@
+# Portfolio library. ONLY add work the business owner has verified and approved.
+# Outreach drafts use a URL only when permission_for_outreach is true and url is set.
+# With no matching approved item, drafts suggest a creative direction instead.
+#
+# Example entry (copy, fill in, uncomment):
+# - name: "Citrus soda launch film"
+#   industry: food_beverage
+#   product_category: beverages
+#   creative_format: "30s cinematic commercial"
+#   duration: "0:30"
+#   visual_treatment: "macro product, hyper-real liquid"
+#   capabilities: [product visualisation, cinematic lighting, AI CGI]
+#   url: "https://your-site.example/work/citrus"
+#   client_name: null            # only if the client approved naming them
+#   verified_results: null       # only real, documented numbers
+#   permission_for_outreach: true
+#   matches: [food_beverage, ecommerce]
+
+items: []
+
+# Creative direction used when no approved portfolio item matches a category.
+creative_directions:
+  food_beverage: "AI food commercial: macro product shots and appetite-led motion"
+  home_decor: "AI lifestyle transformation film: the space before and after"
+  automotive: "Cinematic automotive commercial with dynamic environments"
+  fashion: "Photorealistic AI model campaign across several looks"
+  ecommerce: "Product-focused performance ads in several hooks and aspect ratios"
+  agency: "Multi-industry showreel and a white-label production process"
+  saas: "Product explainer or launch film"
+  social: "Vertical short-form ads built for TikTok, Reels and Shorts"
+  beauty: "Hero product film with texture close-ups and model shots"
+  general: "Short cinematic brand film concept built around the product"

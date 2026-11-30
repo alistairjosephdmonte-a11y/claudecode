@@ -1,0 +1,117 @@
+name: AI ad intent radar
+
+# Schedules only run from the repository's DEFAULT branch. Times are UTC (IST = UTC+5:30).
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # high-intent sources, every 30 min
+    - cron: "15 */2 * * *"   # secondary sources, every 2 h
+    - cron: "45 */6 * * *"   # re-verify open opportunities
+    - cron: "0 3 * * *"      # daily report, 08:30 IST
+    - cron: "30 13 * * *"    # evening update, 19:00 IST
+    - cron: "30 3 * * 1"     # weekly analysis, Monday 09:00 IST
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "main.py arguments, e.g. 'collect --tier all --backfill-days 7' or 'report daily'"
+        required: true
+        default: "collect --tier all"
+  push:
+    branches: ["claude/**"]
+    paths: ["ai-ad-intent-radar/**", ".github/workflows/intent-radar.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: intent-radar   # one run at a time so the database is never written twice
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: ai-ad-intent-radar
+    env:
+      REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+      REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      SMTP_HOST: ${{ secrets.SMTP_HOST }}
+      SMTP_PORT: ${{ secrets.SMTP_PORT }}
+      SMTP_USER: ${{ secrets.SMTP_USER }}
+      SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+      SMTP_FROM: ${{ secrets.SMTP_FROM }}
+      ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: ai-ad-intent-radar/requirements.txt
+      - run: pip install -r requirements.txt
+
+      - name: Pick the command for this trigger
+        id: cmd
+        run: |
+          case "${{ github.event.schedule }}" in
+            "*/30 * * * *") echo "args=collect --tier high --trigger schedule" >> "$GITHUB_OUTPUT" ;;
+            "15 */2 * * *") echo "args=collect --tier secondary --trigger schedule" >> "$GITHUB_OUTPUT" ;;
+            "45 */6 * * *") echo "args=verify" >> "$GITHUB_OUTPUT" ;;
+            "0 3 * * *")    echo "args=report daily --notify" >> "$GITHUB_OUTPUT" ;;
+            "30 13 * * *")  echo "args=report evening --notify" >> "$GITHUB_OUTPUT" ;;
+            "30 3 * * 1")   echo "args=report weekly --notify" >> "$GITHUB_OUTPUT" ;;
+            *)
+              if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+                echo "args=${{ github.event.inputs.command }}" >> "$GITHUB_OUTPUT"
+              else
+                echo "args=selftest" >> "$GITHUB_OUTPUT"
+              fi ;;
+          esac
+
+      # The SQLite database persists between runs in the Actions cache (never committed:
+      # the repository is public). Each run restores the newest copy and saves a new one.
+      - name: Restore lead database
+        uses: actions/cache/restore@v4
+        with:
+          path: ai-ad-intent-radar/data
+          key: radar-db-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: radar-db-${{ github.ref_name }}-
+
+      - name: Tests
+        run: RADAR_USE_LLM=0 python -m pytest -q
+
+      - name: Run
+        if: steps.cmd.outputs.args != 'selftest'
+        run: python main.py ${{ steps.cmd.outputs.args }}
+
+      - name: Self-test (push trigger) - live collection, report
+        if: steps.cmd.outputs.args == 'selftest'
+        run: |
+          python main.py collect --tier all --trigger push-selftest
+          python main.py report daily
+          python main.py status
+
+      - name: Save lead database
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ai-ad-intent-radar/data
+          key: radar-db-${{ github.ref_name }}-${{ github.run_id }}
+
+      - name: Upload reports and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: radar-${{ github.run_id }}
+          path: |
+            ai-ad-intent-radar/reports/*.md
+            ai-ad-intent-radar/logs/radar.log
+            ai-ad-intent-radar/data/radar.db
+          retention-days: 14
+          if-no-files-found: ignore

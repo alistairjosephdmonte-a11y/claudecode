@@ -27,7 +27,12 @@ claudecode/
 └── scripts/               # Utility and automation scripts
 ```
 
-Update this section once the actual structure is established.
+Actual projects so far:
+
+- `index.html`, `portfolio.html`: static web pages.
+- `ai-ad-intent-radar/`: Python 3.12 lead-intelligence system (see its README). Tests:
+  `cd ai-ad-intent-radar && RADAR_USE_LLM=0 python -m pytest -q`. Scheduled by
+  `.github/workflows/intent-radar.yml`.
 
 ---
 
