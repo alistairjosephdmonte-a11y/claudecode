@@ -13,16 +13,17 @@ def reddit_queries() -> list[str]:
     q = load("search_queries")
     it, sk = q["intent_terms"], q["service_keywords"]
     core = sk["core"]
+    d2c = sk["d2c_context"]
+    ad_needs = ["video ads", "product videos", "UGC ads", "ad creatives", "product commercial", "TikTok ads"]
     out = [
-        f"{_or(it['direct'])} AND {_or(core)}",
-        f"{_or(it['recommendation'])} AND {_or(core)}",
-        f"{_or(it['outsourcing'])} AND {_or(core + ['generative AI'])}",
-        f"{_or(it['urgent'])} AND {_or(['AI filmmaker', 'AI video creator', 'AI advertising agency', 'AI video', 'AI ads'])}",
-        f"{_or(it['direct'])} AND {_or(sk['extended'][:12])}",
-        f"{_or(it['direct'])} AND {_or(sk['extended'][12:])}",
-        f"{_or(['hiring', 'looking for', 'need'])} AND {_or(sk['tools'])} AND {_or(['ads', 'commercial', 'video'])}",
-        f"{_or(['hiring', 'looking for', 'need'])} AND {_or(sk['generic_video'])}",
-        '"[hiring]" AND (video OR ads OR UGC OR animation)',
+        f"{_or(it['direct'])} AND {_or(ad_needs)} AND {_or(d2c)}",
+        f"{_or(it['direct'])} AND {_or(ad_needs)}",
+        f"{_or(it['recommendation'])} AND {_or(ad_needs + ['UGC creator'])}",
+        f"{_or(it['direct'] + it['recommendation'])} AND {_or(core)}",
+        f"{_or(it['outsourcing'])} AND {_or(['video ads', 'UGC', 'ad creatives', 'AI video'])}",
+        f"{_or(it['urgent'])} AND {_or(ad_needs)}",
+        f"{_or(['hiring', 'looking for', 'need'])} AND {_or(sk['tools'])} AND {_or(['ads', 'product'])}",
+        '"[hiring]" AND (UGC OR "video ads" OR "product video" OR "ad creatives")',
     ]
     learned = learned_keywords()
     if learned:

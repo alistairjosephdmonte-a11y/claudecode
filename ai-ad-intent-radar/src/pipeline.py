@@ -133,3 +133,30 @@ def run_collect(tier: str = "high", backfill_days: float | None = None, trigger:
         conn.execute("UPDATE runs SET finished_at=?, status=?, notes=? WHERE run_id=?",
                      (db.now_iso(), "done", json.dumps(summary), run_id))
     return summary
+
+
+def requalify(conn, now: datetime | None = None) -> dict:
+    """Re-run the current rules over stored leads (after a rule or focus change) and forget
+    earlier rejections so the next collection re-evaluates those posts."""
+    stats = {"kept": 0, "rejected": 0}
+    for r in conn.execute("SELECT * FROM leads WHERE excluded = 0").fetchall():
+        post = RawPost(platform=r["platform"], source=r["source"], post_id=r["post_id"], url=r["url"],
+                       title=r["title"] or "", body=r["body"] or "", author=r["author"],
+                       published_at=r["published_at"], query=r["query"], kind=r["kind"] or "post")
+        q = classify(post)
+        breakdown = score(q, post.published_at, now)
+        priority = final_priority(q, breakdown)
+        if q.excluded or priority == "REJECT":
+            reason = q.exclusion_reason or "no longer matches the target focus"
+            db.update_lead(conn, r["lead_id"], excluded=1, exclusion_reason=reason, priority="REJECT",
+                           outreach_status=None)
+            if r["status"] in ("Discovered", "Qualified"):
+                db.set_status(conn, r["lead_id"], "Rejected", f"requalify: {reason}")
+            stats["rejected"] += 1
+        else:
+            db.update_lead(conn, r["lead_id"], score=breakdown.total, priority=priority,
+                           score_breakdown=json.dumps(breakdown.model_dump()), service_category=q.service_category,
+                           intent_category=q.intent_category)
+            stats["kept"] += 1
+    stats["forgotten_rejections"] = conn.execute("DELETE FROM seen_posts WHERE kept = 0").rowcount
+    return stats

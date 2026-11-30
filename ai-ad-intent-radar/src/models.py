@@ -54,6 +54,7 @@ class Qualification(BaseModel):
     method: str = "rules"  # rules | rules+llm
     contact_email: Optional[str] = None
     do_not_contact: bool = False
+    d2c: bool = False  # D2C / e-commerce context stated in the post
 
 
 class ScoreBreakdown(BaseModel):

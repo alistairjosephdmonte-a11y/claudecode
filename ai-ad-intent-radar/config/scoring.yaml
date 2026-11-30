@@ -35,6 +35,11 @@ strategic_fit:            # max 10
   one_time: 5
   unclear: 2
 
+# Target focus. With d2c_only, a lead must show D2C / e-commerce context (Shopify, DTC,
+# Amazon, "my brand", Meta/TikTok ads, UGC...) to rank above NURTURE.
+focus:
+  d2c_only: true
+
 classification:           # lower bounds
   HOT: 85
   HIGH PRIORITY: 70

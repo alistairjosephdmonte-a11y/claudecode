@@ -3,6 +3,7 @@
     python main.py collect [--tier high|secondary|all] [--backfill-days 7]
     python main.py report daily|evening|weekly [--notify]
     python main.py verify
+    python main.py requalify
     python main.py alerts
     python main.py export [--out leads.csv]
     python main.py status
@@ -49,6 +50,7 @@ def main(argv=None) -> int:
     r.add_argument("kind", choices=["daily", "evening", "weekly"])
     r.add_argument("--notify", action="store_true", help="also send the report to configured channels")
     sub.add_parser("verify")
+    sub.add_parser("requalify", help="re-apply current rules to stored leads")
     sub.add_parser("alerts")
     e = sub.add_parser("export")
     e.add_argument("--out", default="leads.csv")
@@ -87,6 +89,10 @@ def main(argv=None) -> int:
         from src.enrichment.verify import verify_open
         with db.session() as conn:
             print(json.dumps(verify_open(conn), indent=2))
+    elif args.cmd == "requalify":
+        from src.pipeline import requalify
+        with db.session() as conn:
+            print(json.dumps(requalify(conn), indent=2))
     elif args.cmd == "alerts":
         from src.notifications import notify
         with db.session() as conn:

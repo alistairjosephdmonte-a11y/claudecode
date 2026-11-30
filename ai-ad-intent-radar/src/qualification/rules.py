@@ -77,17 +77,32 @@ AI_ADS = re.compile(
     rf"{TOOLS}[\w ,]{{0,30}}\b(?:ads?|commercials?|ugc)\b", F)
 AI_VIDEO = re.compile(
     rf"{AI}\W+(?:\w+\W+){{0,2}}?(?:videos?(?! ?(?:games?|interviews?|calls?|chats?|summar\w*))|film\w*|animation|animated|cgi|avatars?|influencers?|clips?|visuals?|"
-    rf"video (?:creator|editor|production|agency|specialist|artist)|content creator|storytelling)\b|"
+    rf"video (?:creator|production|agency|specialist|artist)|content creator|storytelling)\b|"
     rf"virtual (?:influencer|ambassador|model)|synthetic media|{TOOLS}[\w ,]{{0,30}}\b(?:video|clips?|film)", F)
 VIDEO = re.compile(
-    r"\b(?:video ads?|product videos?|video production|ugc|tv commercials?|commercials\b|commercial (?:video|spot|shoot|ad|film|production)|"
-    r"a commercial\b|explainer videos?|promo(?:tional)? videos?|"
-    r"brand (?:film|video)|launch videos?|motion graphics|videograph\w*|video editors?|video content|short[- ]form|"
-    r"reels|tiktok ads?|meta ads? creatives?|ad creatives?|performance creatives?|video creatives?|"
-    r"(?:facebook|instagram|youtube) ads?|product animation|3d product)\b", F)
+    r"\b(?:video ads?|product videos?|product video ads?|ugc(?: ads?| videos?| content)?|ugc[- ]style|tv commercials?|"
+    r"commercials\b|commercial (?:video|spot|shoot|ad|film|production)|a commercial\b|product (?:launch )?(?:film|commercial)|"
+    r"launch videos?|promo(?:tional)? videos?|brand (?:film|video)|explainer videos?|unboxing videos?|demo videos?|"
+    r"tiktok ads?|meta ads? creatives?|ad creatives?|performance creatives?|video creatives?|creatives? for (?:meta|facebook|tiktok)|"
+    r"(?:facebook|instagram|youtube|tiktok|meta|amazon) (?:video )?ads?|amazon (?:listing|product) videos?|"
+    r"product animation|3d product (?:video|animation|render)s?|ad variations?|hooks? for (?:our|my) ads)\b", F)
 ADJACENT = re.compile(
-    r"\b(?:animation|animator|3d render\w*|cgi|graphic design\w*|photograph\w*|creative agency|content creators?|"
-    r"illustrat\w*|copywrit\w*|creatives|designer)\b", F)
+    r"\b(?:product photo\w*|lifestyle (?:photo|images?)\w*|3d render\w*|cgi|creative agency|ad design|"
+    r"(?:static|image) ads?|creatives)\b", F)
+
+# Out of scope: video editing work (editor roles, cutting footage, reels editing)
+EDITING = re.compile(
+    r"\bvideo[- ]?editors?\b|\bediting\b|\beditor for\b|\bedit (?:my|our) (?:videos?|footage|clips?|podcast|youtube)|"
+    r"\b(?:podcast|youtube|wedding|vlog|talking[- ]head|long[- ]form) (?:video|editor|editing|footage|clips?)|"
+    r"\bmotion graphics\b|\bvideographer\b|\bclipp(?:er|ing)\b|\bthumbnails?\b", F)
+
+# D2C / e-commerce context: the buyer sells products directly, or an agency serving such brands
+D2C = re.compile(
+    r"\b(?:shopify|d2c|dtc|direct[- ]to[- ]consumer|e-?commerce|ecom|amazon (?:fba|store|listing|seller|brand)|etsy|"
+    r"tiktok shop|woocommerce|online store|(?:my|our) (?:store|shop|brand|products?|skincare|supplements?|line)|"
+    r"(?:skincare|beauty|supplement|fashion|apparel|jewel(?:le)?ry|pet|coffee|snack|beverage|cosmetics?|wellness|home goods?) "
+    r"(?:brand|company|store|products?|line)|product (?:launch|line|page)|consumer brand|cpg|"
+    r"(?:meta|facebook|tiktok|instagram) ads?|roas|ad spend|ugc)\b", F)
 
 # ---------- fit / details ----------
 AGENCY = re.compile(r"\b(our|my) (agency|clients?|client work)\b|for (our|my) clients|agency owner|white[- ]label|"
@@ -249,6 +264,8 @@ def classify(post: RawPost) -> Qualification:
     for reason, rx in EXCLUSIONS:
         if rx.search(text):
             return _excluded(reason, intent)
+    if EDITING.search(text) and service not in ("ai_advertising",) and not VIDEO.search(requirement or ""):
+        return _excluded("video editing (out of scope)", intent)
     if TUTORIAL.search(text) and intent not in ("hiring", "recommendation"):
         return _excluded("tutorial / showcase / educational", intent)
 
@@ -291,6 +308,7 @@ def classify(post: RawPost) -> Qualification:
         business_website=website, role=role.group(1) if role else None, buyer_type=buyer_type,
         confidence=confidence, contact_email=emails[0] if emails else None,
         do_not_contact=bool(NO_CONTACT.search(text)),
+        d2c=bool(D2C.search(text)),
     )
 
 

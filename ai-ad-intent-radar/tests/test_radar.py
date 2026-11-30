@@ -148,7 +148,7 @@ def test_commercial_potential(amount, cur, points):
 
 def test_score_bands():
     q = Qualification(intent_category="hiring", service_category="ai_advertising", strategic_fit="agency_recurring",
-                      budget_amount=15000, budget_currency="USD")
+                      budget_amount=15000, budget_currency="USD", d2c=True)
     b = score(q, NOW - timedelta(hours=1), NOW)
     assert b.total == 100 and final_priority(q, b) == "HOT"
     old = score(q, NOW - timedelta(days=10), NOW)
@@ -227,3 +227,37 @@ def test_no_automatic_sending_anywhere():
     src = pathlib.Path(__file__).resolve().parent.parent / "src"
     code = "\n".join(p.read_text() for p in src.rglob("*.py"))
     assert "/api/submit" not in code and "/api/comment" not in code and "/api/compose" not in code  # no Reddit posting/DM endpoints
+
+
+# ---------- D2C focus ----------
+
+def test_d2c_need_without_the_word_ai_qualifies():
+    p = post("We're looking for someone to make UGC-style video ads for our Shopify skincare brand. "
+             "Need 8 variations for Meta each month, budget $2,500/month.")
+    q, b, pr = evaluate(p)
+    assert q.d2c and q.intent_category == "hiring"
+    assert q.service_category == "video_ai_suitable"
+    assert pr in ("QUALIFIED", "HIGH PRIORITY", "HOT")
+
+
+def test_ai_product_video_for_d2c_brand_is_hot():
+    p = post("Hiring: we need AI product videos for our DTC coffee brand launch, 12 ads for TikTok and Meta. "
+             "Budget is $10k. Need them by end of the month.", hours_old=1)
+    _, b, pr = evaluate(p)
+    assert pr == "HOT"
+
+
+@pytest.mark.parametrize("text", [
+    "Need a video editor for talking head footage for my coaching channel, $1,000 base pay.",
+    "Hiring Now! Lead Video Editor (Remote) for our YouTube channel.",
+    "Looking for someone for podcast editing and thumbnails, paid gig.",
+])
+def test_video_editing_is_out_of_scope(text):
+    q, _, pr = evaluate(post(text))
+    assert pr == "REJECT"
+
+
+def test_relevant_service_without_d2c_context_is_only_nurture():
+    p = post("Looking for an AI video agency to make a brand film for our law firm. Budget is $8k.")
+    q, _, pr = evaluate(p)
+    assert not q.d2c and pr == "NURTURE"

@@ -44,5 +44,8 @@ def final_priority(q: Qualification, breakdown: ScoreBreakdown, cfg: dict | None
         return "REJECT"  # no buying signal tied to a relevant service
     label = classify_score(breakdown.total, cfg)
     if q.intent_category == "problem" and label in ("HOT", "HIGH PRIORITY"):
-        return "QUALIFIED"  # indirect signals are never treated as confirmed hiring intent
+        label = "QUALIFIED"  # indirect signals are never treated as confirmed hiring intent
+    cfg = cfg or load("scoring")
+    if cfg.get("focus", {}).get("d2c_only") and not q.d2c and label in ("HOT", "HIGH PRIORITY", "QUALIFIED"):
+        label = "NURTURE"  # relevant service, but no D2C / e-commerce context
     return label

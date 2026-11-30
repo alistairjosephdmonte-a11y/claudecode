@@ -28,7 +28,6 @@ reddit:
     - FacebookAds
     - agency
     - AgencyOwners
-    - videography
     - Filmmakers
     - forhire
     - HireaWriter
@@ -36,6 +35,14 @@ reddit:
     - aivideo
     - generativeAI
     - SideProject
+    # D2C / e-commerce communities
+    - dropship
+    - AmazonSeller
+    - FulfillmentByAmazon
+    - ecommercemarketing
+    - TikTokshop
+    - DTC
+    - UGCcreators
   min_subscribers: 1000
   # Communities whose rules forbid commercial contact are kept for monitoring but
   # their leads get recommended_channel "platform-native reply only (check rules)".

@@ -10,36 +10,38 @@ intent_terms:
 
 service_keywords:
   core: ["AI video", "AI ads", "AI ad", "AI commercial", "AI advertising", "AI production",
-         "AI filmmaker", "AI video creator", "AI video editor", "AI UGC", "generative AI video"]
+         "AI filmmaker", "AI video creator", "AI UGC", "generative AI video"]
   extended: ["AI product video", "AI animation", "AI CGI", "AI brand film", "AI creative agency",
              "AI video agency", "AI video production", "AI content agency", "AI video freelancer",
              "virtual influencer", "AI avatar", "AI explainer", "product animation", "cinematic AI",
              "video localisation", "video localization", "AI TVC", "synthetic media"]
   tools: ["Seedance", "Kling", "Veo", "Sora", "Runway", "Higgsfield"]
-  generic_video: ["video ads", "product videos", "video production", "UGC ads", "commercial", "explainer video"]
+  generic_video: ["video ads", "product videos", "UGC ads", "product commercial", "TikTok ads", "Meta ads creatives"]
+  d2c_context: ["Shopify", "DTC", "D2C", "ecommerce", "my brand", "Amazon", "TikTok Shop", "skincare brand"]
 
 # Explicit phrases searched as-is (good for HN/Bluesky full-text search).
 phrases:
-  - "looking for AI video"
-  - "need AI video"
-  - "hiring AI video"
-  - "AI video freelancer"
-  - "AI video agency"
-  - "AI advertising agency"
-  - "AI commercial"
+  # D2C needs, phrased the way founders actually write them (most never say "AI")
+  - "need product videos for my brand"
+  - "need video ads for my Shopify store"
+  - "looking for UGC ads"
+  - "need UGC ads"
+  - "hiring UGC creator"
+  - "looking for someone to make video ads"
+  - "need ad creatives for Meta"
+  - "TikTok ads for my product"
+  - "product video for Amazon listing"
+  - "DTC brand video ads"
+  - "D2C video ads"
+  - "need a product commercial"
+  - "product launch video"
+  - "creative fatigue ads"
+  - "AI product video"
   - "AI UGC ads"
-  - "AI ads for"
-  - "AI filmmaker"
-  - "generative AI studio"
-  - "white label AI video"
-  - "outsource AI video"
-  - "AI video production partner"
-  - "need video ads"
-  - "need product videos"
-  - "UGC ads hiring"
-  - "video production too expensive"
+  - "AI ads for my brand"
+  - "AI video ads Shopify"
+  - "AI product commercial"
   - "product videos without a photoshoot"
-  - "recommend AI video"
 
 # Low-risk automatic expansion: terms seen in >= min_occurrences qualified leads
 # are appended to data/learned_keywords.json (never to this file) and used next run.

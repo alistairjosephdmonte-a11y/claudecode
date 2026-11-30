@@ -48,9 +48,9 @@ def draft(lead: dict, portfolio: dict) -> str:
                 f"{example} If it's still open, happy to talk scope, timeline and production options today.")
     else:
         body = (f"{hello}, saw your post: \"{req}\". "
-                "We're a studio focused on cinematic AI advertising and product-led video, which sounds close "
-                f"to what you describe. {example} "
-                "Happy to share a couple of creative directions if you're still choosing a partner.")
+                "We make AI-produced product videos and ads for D2C brands: product-led spots, UGC-style "
+                f"variations and different hooks for Meta and TikTok, without a shoot. {example} "
+                "Happy to share a couple of creative directions if you're still choosing someone.")
     return body
 
 
