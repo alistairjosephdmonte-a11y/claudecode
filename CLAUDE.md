@@ -29,6 +29,11 @@ claudecode/
 
 Update this section once the actual structure is established.
 
+### Current contents
+- `ai-ad-intent-radar/` - AI Advertising Buyer Intent Radar (Python 3.12+). Run tests with
+  `cd ai-ad-intent-radar && python -m pytest -q`. See its README for operations.
+- `.github/workflows/radar.yml` - scheduled GitHub Actions runs for the radar.
+
 ---
 
 ## Development Workflow

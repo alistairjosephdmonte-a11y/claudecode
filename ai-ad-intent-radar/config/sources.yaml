@@ -1,0 +1,83 @@
+# Discovery sources. Each source runs independently: one failing never stops the others.
+# tier: high  -> runs every high-intent cycle (preferred 30 min)
+# tier: secondary -> runs every secondary cycle (preferred 2 h)
+
+reddit:
+  enabled: true
+  tier: high
+  # Official Reddit Data API (OAuth "script"/"web" app). Requires REDDIT_CLIENT_ID,
+  # REDDIT_CLIENT_SECRET and REDDIT_USER_AGENT. Without them the source is skipped
+  # and the skip is logged - anonymous access is not used.
+  max_requests_per_minute: 60
+  search_window: week        # Reddit search `t=` value used for backfill
+  include_comments: true     # scan each community's newest public comments
+  communities:
+    # status: candidate | active | removed. Candidates are validated on first
+    # authorised run (exists, public, activity, NSFW) and marked active/removed.
+    - {name: forhire, status: candidate, note: "[Hiring] posts are explicit buyer intent"}
+    - {name: advertising, status: candidate}
+    - {name: marketing, status: candidate}
+    - {name: DigitalMarketing, status: candidate}
+    - {name: Entrepreneur, status: candidate}
+    - {name: EntrepreneurRideAlong, status: candidate}
+    - {name: smallbusiness, status: candidate}
+    - {name: startups, status: candidate}
+    - {name: SaaS, status: candidate}
+    - {name: ecommerce, status: candidate}
+    - {name: shopify, status: candidate}
+    - {name: PPC, status: candidate}
+    - {name: FacebookAds, status: candidate}
+    - {name: agency, status: candidate}
+    - {name: AgencyOwners, status: candidate}
+    - {name: videography, status: candidate}
+    - {name: Filmmakers, status: candidate}
+    - {name: HireaWriter, status: candidate, note: "Writing-focused; expected low yield"}
+    - {name: ArtificialInteligence, status: candidate}
+    - {name: aivideo, status: candidate}
+    - {name: generativeAI, status: candidate}
+    - {name: SideProject, status: candidate}
+  validation:
+    min_subscribers: 1000
+    max_days_since_last_post: 14
+
+freelancer:
+  enabled: true
+  tier: high
+  # Freelancer.com official API, public read-only project search (no login needed).
+  # Each project is a posted buyer requirement; contact = bid through Freelancer.
+  # Categories: Video Services, Video Production, Video Editing, Video Ads, AI Content Creation,
+  # Animation, Motion Graphics, 3D Animation, Filmmaking.
+  job_ids: [52, 676, 688, 2347, 2921, 107, 474, 395, 955]
+  keywords: [Kling, Runway, Higgsfield, Veo, Sora, Seedance, UGC, CGI]
+  max_pages: 10
+
+hackernews:
+  enabled: true
+  tier: high
+  # Official public HN Search API by Algolia (no key needed). Covers stories and comments,
+  # including the monthly "Who is hiring?" and "Freelancer? Seeking freelancer?" threads.
+  api: https://hn.algolia.com/api/v1/search_by_date
+  hits_per_query: 50
+
+remoteok:
+  enabled: true
+  tier: secondary
+  # Public JSON API. Terms: link back to the Remote OK listing and credit Remote OK as the
+  # source (reports do this automatically).
+  api: https://remoteok.com/api
+
+remotive:
+  enabled: true
+  tier: secondary
+  # Public jobs API. Terms: credit Remotive and link to the original listing; max ~4 requests/day
+  # is recommended by Remotive, so this source caches and runs at most every 6 hours.
+  api: https://remotive.com/api/remote-jobs
+  min_hours_between_runs: 6
+
+# Not connected (no authorised access in this deployment). Listed so the gap stays visible.
+unavailable:
+  - {name: X, reason: "Paid API access required (X API Basic tier or above)"}
+  - {name: LinkedIn, reason: "No public post search API; scraping is prohibited"}
+  - {name: Upwork, reason: "Public RSS feeds were retired; GraphQL API requires an approved partner app"}
+  - {name: Contra, reason: "No public jobs API"}
+  - {name: Wellfound, reason: "No public API; scraping prohibited"}

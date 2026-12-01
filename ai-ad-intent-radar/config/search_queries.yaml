@@ -1,0 +1,111 @@
+# Search library = BUYING INTENT + SERVICE KEYWORD (+ recency, applied per platform).
+# Each collector translates these into its own syntax; every lead records the query that found it.
+
+intent_phrases:
+  direct_hiring:
+    - looking for an AI video agency
+    - looking for an AI advertising agency
+    - need an AI video creator
+    - hiring an AI video freelancer
+    - looking to hire an AI filmmaker
+    - need someone to create AI ads
+    - looking for an AI commercial director
+    - need an AI production company
+    - looking for a generative AI studio
+    - hiring an AI creative producer
+    - seeking an AI video specialist
+    - looking for an AI content production partner
+    - need someone who can make cinematic AI videos
+    - looking for someone to create AI product ads
+  recommendation:
+    - recommendations for an AI video agency
+    - recommend an AI video creator
+    - best AI advertising agency
+    - looking for a good AI production company
+    - recommendations for AI commercials
+    - who creates AI ads for brands
+    - where can I hire an AI filmmaker
+    - good AI video freelancer
+    - who can make AI-generated product videos
+  urgent:
+    - need AI video ads urgently
+    - looking for an AI creator ASAP
+    - need a commercial this week
+    - need product videos before launch
+    - urgently hiring an AI video editor
+    - need an AI advertising campaign
+    - video production partner for an upcoming campaign
+  agency_outsourcing:
+    - white-label AI video partner
+    - AI production partner for our agency
+    - outsource AI video production
+    - freelance AI filmmaker for client work
+    - AI creative studio to collaborate with
+    - external AI production team
+    - long-term AI video partner
+    - AI video production at scale
+  competitor_dissatisfaction:
+    - alternative to my video production agency
+    - unhappy with our video production company
+    - looking for a new creative production partner
+    - replace our production vendor
+  performance:
+    - need AI UGC ads
+    - looking for someone to create Meta ads
+    - need AI video ads for Shopify
+    - product video ads for TikTok
+    - need performance creatives at scale
+    - looking for a creative testing partner
+    - need video creatives for Facebook ads
+    - need AI-generated e-commerce videos
+  indirect:
+    - video production is too expensive
+    - reduce commercial production costs
+    - product videos without a photoshoot
+    - create ads without hiring actors
+    - lifestyle videos without filming
+    - scale creative production
+
+# Short keyword queries used where a platform's search is keyword-based (HN Algolia, job APIs).
+keyword_queries:
+  - AI video
+  - AI ads
+  - AI commercial
+  - AI UGC
+  - AI filmmaker
+  - AI video editor
+  - generative AI video
+  - AI video production
+  - AI creative
+  - video ads
+  - UGC ads
+  - product video
+  - motion designer
+  - video editor
+  - creative strategist
+  - Runway
+  - Higgsfield
+  - Kling
+  - Veo
+
+# Service keyword dictionary (relevance detection). Auto-expansion appends terms seen in
+# qualified leads to `learned` - review that list in the weekly report.
+service_keywords:
+  ai_advertising: [AI advertising, AI ads, AI ad, AI commercial, AI TVC, AI performance creatives,
+    AI product commercial, AI UGC, AI CGI, AI brand film, AI creative agency, AI video ads,
+    AI-generated ads, AI generated ads, generative ads, synthetic media, virtual influencer,
+    AI avatar, AI avatars, AI influencer, AI storytelling]
+  ai_video: [AI video, AI-generated video, AI generated video, generative AI video, AI filmmaking,
+    AI filmmaker, AI animation, AI production studio, AI video agency, AI video production,
+    AI content agency, AI video freelancer, AI video creator, AI video editor, AI videos,
+    cinematic AI, text-to-video, gen AI video, genAI video]
+  ai_tools: [Seedance, Kling, Veo, Sora, Runway, Higgsfield, Midjourney, HeyGen, Synthesia,
+    Luma, Pika, ElevenLabs]
+  video_production: [video ads, video ad, TV commercial, video commercial, commercials, ad film, TVC, product video, product videos,
+    explainer video, brand film, UGC, ad creatives, video creatives, motion graphics,
+    video production, video editor, videographer, launch video, promo video, short-form video,
+    reels, TikTok ads, Meta ads, Facebook ads, YouTube ads, performance creative, creative production,
+    product animation, product visualisation, product visualization, 3D product, CGI]
+  adjacent: [graphic design, photography, photoshoot, copywriting, social media content,
+    content creation, thumbnail, brand identity]
+  learned: []

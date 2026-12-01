@@ -1,0 +1,41 @@
+# Portfolio library used to match each lead with the most relevant example.
+# Only items with permission_to_use: true AND a public_url are ever placed in outreach drafts.
+# Until then drafts carry a clearly marked placeholder for you to fill in.
+
+items:
+  - id: lighting-lifestyle-film
+    name: "Gliss track light - lifestyle story film"
+    industry: [lighting, home decor, interiors, interior design, real estate, furniture, smart home, home & lifestyle]
+    product_category: [lighting, lamps, lights, decor, appliances]
+    creative_format: "16:9 cinematic story film with product hero and end card"
+    duration_seconds: 16
+    visual_treatment: "Warm, upscale interior; emotional couple story; consistent characters"
+    capabilities: [consistent AI characters, product hero shots, emotional storytelling, branded end card]
+    public_url: null          # add your full-resolution Vimeo/Drive link
+    client_name: "Polycab"    # spec sample - confirm before naming the brand in outreach
+    client_name_approved: false
+    verified_results: null
+    permission_to_use: false  # set true once the link is added and use is approved
+
+  - id: haircare-product-vertical
+    name: "Haircare product film - vertical"
+    industry: [beauty, haircare, skincare, cosmetics, personal care, wellness, fmcg, cpg, ecommerce, d2c]
+    product_category: [haircare, skincare, cosmetics, bottles, packaged goods]
+    creative_format: "9:16 vertical product ad for Reels / TikTok / Meta"
+    duration_seconds: 10
+    visual_treatment: "Bright colour-block studio; pour and texture macro; hands; flat-lay"
+    capabilities: [label-accurate product rendering, texture and liquid shots, social-first vertical]
+    public_url: null
+    client_name: "Hair Genie (Karco)"
+    client_name_approved: false
+    verified_results: null
+    permission_to_use: false
+
+# Used when nothing matches: suggest a creative direction instead of inventing past work.
+fallback_directions:
+  automotive: "Cinematic automotive commercial: dusk drive, reflections, hero reveal"
+  fashion: "Photorealistic AI model campaign with consistent talent across looks"
+  food: "AI food commercial: macro ingredients, pours, steam and sizzle"
+  saas: "Product launch film: UI-to-world metaphor, 30s explainer cut"
+  agency: "Multi-industry showreel plus a white-label pilot brief"
+  default: "Product-focused performance ad in 9:16 and 1:1 with 3 hook variants"

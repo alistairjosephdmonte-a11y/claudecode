@@ -1,0 +1,12 @@
+# Reporting timezone. Timestamps are stored in UTC.
+timezone: Asia/Kolkata
+
+# Preferred schedule (cron lines in UTC are generated in .github/workflows/radar.yml).
+high_intent_minutes: 30          # GitHub Actions cron: */30 (runs can start a few minutes late)
+secondary_hours: 2
+daily_report_local: "08:30"      # 03:00 UTC
+evening_update_local: "19:00"    # 13:30 UTC
+weekly_report_local: "Mon 09:00" # Mon 03:30 UTC
+
+backfill_days: 7
+recheck_open_leads_hours: 24     # re-verify HOT/HIGH leads still open

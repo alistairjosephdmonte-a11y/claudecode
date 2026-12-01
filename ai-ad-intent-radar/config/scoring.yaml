@@ -1,0 +1,88 @@
+# Lead qualification rules. All weights and thresholds are configurable.
+
+buying_intent:
+  explicit_hiring: 30
+  recommendation_request: 25
+  considering_outsourcing: 20
+  business_problem: 10
+  general_discussion: 0
+
+service_relevance:
+  exact_ai_advertising: 25
+  ai_video_production: 20
+  commercial_video_ai_suitable: 15
+  adjacent_creative: 5
+  unrelated: 0
+
+recency:            # max age in hours -> points (first match wins)
+  - {max_hours: 2, points: 20}
+  - {max_hours: 4, points: 17}
+  - {max_hours: 12, points: 12}
+  - {max_hours: 24, points: 8}
+  - {max_hours: 72, points: 4}
+  - {max_hours: 1000000, points: 0}
+
+commercial_potential:   # budget in USD equivalent
+  gte_10000: 15
+  gte_3000: 12
+  gte_1000: 8
+  below_1000: 3
+  undisclosed: 5
+  hourly_low_usd: 20         # stated hourly max below this scores as a low budget
+
+# Relevance gate: leads whose requirement is only adjacent work (copy, photography, store setup,
+# editing supplied footage) are capped at NURTURE however recent or explicit they are.
+relevance_gate:
+  enabled: true
+  min_relevance_points: 15
+  max_score: 49
+
+# Premium positioning guard: a confirmed budget far below a premium production cost is capped
+# at NURTURE so it never displaces premium-fit leads. Set enabled: false to score purely by the rubric.
+low_budget_cap:
+  enabled: true
+  below_usd: 500          # fixed-price max budget below this
+  hourly_below_usd: 20    # hourly max rate below this
+  max_score: 49
+
+strategic_fit:
+  agency_recurring: 10
+  brand_multiple_deliverables: 8
+  one_time_assignment: 5
+  unclear: 2
+
+priority_bands:     # min score -> label (first match wins)
+  - {min: 85, label: HOT}
+  - {min: 70, label: HIGH PRIORITY}
+  - {min: 50, label: QUALIFIED}
+  - {min: 30, label: NURTURE}
+  - {min: 0, label: REJECT}
+
+recency_classes:    # max age in hours -> label
+  - {max_hours: 2, label: Immediate}
+  - {max_hours: 4, label: Fresh}
+  - {max_hours: 12, label: Active}
+  - {max_hours: 24, label: Recent}
+  - {max_hours: 72, label: Follow-up opportunity}
+  - {max_hours: 168, label: Secondary opportunity}
+  - {max_hours: 1000000, label: Archive}
+
+# Rough FX to USD for budget banding only (not for reporting revenue).
+fx_to_usd: {USD: 1.0, GBP: 1.27, EUR: 1.08, INR: 0.012, AED: 0.27, SGD: 0.74, AUD: 0.65, CAD: 0.72, NZD: 0.59, HKD: 0.13, JPY: 0.0067, PHP: 0.017, PKR: 0.0036, ZAR: 0.055, MXN: 0.05, BRL: 0.18, SEK: 0.095, CHF: 1.13}
+
+alerts:
+  min_score: 85
+  max_age_hours: 4
+
+dedup:
+  similarity_threshold: 0.82    # Jaccard on word 3-shingles
+  lookback_days: 30
+
+llm:
+  # Optional second-pass check with Claude for leads the rules score >= min_rule_score.
+  # Needs ANTHROPIC_API_KEY. Off when the key is absent.
+  enabled: true
+  model: claude-opus-5-5
+  effort: low
+  min_rule_score: 50
+  max_calls_per_run: 40
