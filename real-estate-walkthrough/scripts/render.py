@@ -58,7 +58,7 @@ def cycles(samples):
     cy.denoiser = "OPENIMAGEDENOISE"
     cy.max_bounces = 6
     cy.diffuse_bounces = 3
-    cy.glossy_bounces = 2
+    cy.glossy_bounces = 4
     cy.transmission_bounces = 4
     cy.transparent_max_bounces = 8
     cy.caustics_reflective = False
