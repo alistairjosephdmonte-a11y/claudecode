@@ -192,13 +192,18 @@ def mat_glass():
     out = nt.nodes["Material Output"]
     nt.nodes.remove(principled(m))
     glass = nt.nodes.new("ShaderNodeBsdfGlossy")
-    glass.inputs["Roughness"].default_value = 0.0
+    glass.inputs["Roughness"].default_value = 0.08
     trans = nt.nodes.new("ShaderNodeBsdfTransparent")
     trans.inputs["Color"].default_value = (0.96, 0.98, 0.98, 1)
     fres = nt.nodes.new("ShaderNodeFresnel")
     fres.inputs["IOR"].default_value = 1.5
+    # Full-strength Fresnel mirroring turned thin panes black at grazing angles; keep a quarter of it.
+    weak = nt.nodes.new("ShaderNodeMath")
+    weak.operation = "MULTIPLY"
+    weak.inputs[1].default_value = 0.25
+    nt.links.new(fres.outputs["Fac"], weak.inputs[0])
     mix = nt.nodes.new("ShaderNodeMixShader")
-    nt.links.new(fres.outputs["Fac"], mix.inputs["Fac"])
+    nt.links.new(weak.outputs[0], mix.inputs["Fac"])
     nt.links.new(trans.outputs["BSDF"], mix.inputs[1])
     nt.links.new(glass.outputs["BSDF"], mix.inputs[2])
     lp = nt.nodes.new("ShaderNodeLightPath")
@@ -234,6 +239,7 @@ def make_materials():
         "grass": mat_simple("grass", (0.13, 0.2, 0.07), 1.0),
         "paving": mat_simple("paving", (0.42, 0.41, 0.39), 0.8),
         "glass": mat_glass(),
+        "mirror": mat_simple("mirror", (0.92, 0.92, 0.9), 0.02, 1.0),
         "path": mat_emit("camera_path", (1.0, 0.08, 0.05), 3.0),
     }
 
@@ -415,7 +421,7 @@ def furnish(key, fl, c, M):
             fr.part(n + "_kick", ST, 0, 0.08, 0, w - 0.05, d - 0.16, 0.1)
             fr.part(n + "_top", C, 0, 0, h - 0.04, w, d, 0.04)
             if t == "vanity":
-                fr.part(n + "_mirror", M["glass"], 0, d / 2 - 0.01, 1.05, min(w, 1.2), 0.01, 0.8)
+                fr.part(n + "_mirror", M["mirror"], 0, d / 2 - 0.04, 1.05, min(w, 1.2), 0.01, 0.8)
                 fr.part(n + "_basin", CE, 0, 0, h, min(w * 0.5, 0.45), d * 0.6, 0.12)
             if t == "island":
                 fr.part(n + "_over", C, 0, 0, h - 0.04, w, d + 0.3, 0.04)
@@ -487,6 +493,16 @@ def build_first_void(fl, c, M):
     for name, r in (("w", (x0 - t, y0, x0, y1)), ("e", (x1, y0, x1 + t, y1)),
                     ("s", (x0, y0 - t, x1, y0)), ("n", (x0, y1, x1, y1 + t))):
         box_rect(f"F_pit_{name}", c, M["raw_concrete"], *r, bottom - 0.05, z_top)
+    ld = bpy.data.lights.new("F_void_light", "AREA")
+    ld.shape = "RECTANGLE"
+    ld.size, ld.size_y = (x1 - x0) * 0.8, (y1 - y0) * 0.8
+    ld.energy = 140
+    ld.color = (1.0, 0.86, 0.72)
+    ob = bpy.data.objects.new(ld.name, ld)
+    ob.location = ((x0 + x1) / 2, (y0 + y1) / 2, z_top - 0.08)
+    ob.visible_camera = False
+    ob.visible_glossy = False
+    c.objects.link(ob)
     box_rect("F_rail_glass_s", c, M["glass"], x0, y0 - 0.01, gx0, y0 + 0.01, z_top, z_top + 1.0)
     box_rect("F_rail_top_s", c, M["steel"], x0, y0 - 0.025, gx0, y0 + 0.025, z_top + 1.0, z_top + 1.04)
     box_rect("F_rail_glass_w", c, M["glass"], gx0 - 0.01, y0, gx0 + 0.01, y1, z_top, z_top + 1.0)
@@ -503,7 +519,8 @@ def area_lights(key, fl, c, hole):
         for j in range(ny):
             x = x0 + (i + 0.5) * (x1 - x0) / nx
             y = y0 + (j + 0.5) * (y1 - y0) / ny
-            if hole and hole[0] <= x <= hole[2] and hole[1] <= y <= hole[3]:
+            # The ground-floor hole opens into the stair shaft; the first-floor void has the roof above it.
+            if key == "G" and hole and hole[0] <= x <= hole[2] and hole[1] <= y <= hole[3]:
                 continue
             ld = bpy.data.lights.new(f"{key}_light{i}{j}", "AREA")
             ld.size = 0.9
