@@ -33,6 +33,8 @@ Actual projects so far:
 - `ai-ad-intent-radar/`: Python 3.12 lead-intelligence system (see its README). Tests:
   `cd ai-ad-intent-radar && RADAR_USE_LLM=0 python -m pytest -q`. Scheduled by
   `.github/workflows/intent-radar.yml`.
+- `real-estate-walkthrough/`: floor plan → Blender model, room stills and walkthrough video via the Blender
+  MCP and headless Blender (see its README and the `real-estate-walkthrough` skill in `.claude/skills/`).
 
 ---
 
