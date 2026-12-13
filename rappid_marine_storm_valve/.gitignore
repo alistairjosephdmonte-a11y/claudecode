@@ -1,0 +1,7 @@
+deliverables/previs_frames/
+logs/
+renders/
+cache/
+*.blend1
+reports/_*.json
+__pycache__/

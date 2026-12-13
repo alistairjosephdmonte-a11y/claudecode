@@ -1,0 +1,193 @@
+{
+  "checks": [
+    {
+      "group": "External",
+      "check": "Hero silhouette vs ORIGINAL manufacturer photograph",
+      "result": "PENDING",
+      "detail": "RAPPID_ORIGINAL_01 was not supplied. Compared only against the generated identity sheet (secondary reference): see deliverables/RAPPID_HERO_vs_SHEET.png."
+    },
+    {
+      "group": "External",
+      "check": "Blue body colour",
+      "result": "PENDING",
+      "detail": "sRGB (35, 62, 190) sampled from the identity sheet; re-sample from the original photograph."
+    },
+    {
+      "group": "External",
+      "check": "Handwheel horizontal and centred on the spindle",
+      "result": "PASS",
+      "detail": "rim normal (0.0, 0.0, 1.0), centre xy (0.0, 0.0)"
+    },
+    {
+      "group": "External",
+      "check": "Stem housing sections, spindle and hub coaxial",
+      "result": "PASS",
+      "detail": "5 parts on the Z axis"
+    },
+    {
+      "group": "External",
+      "check": "Flange axes perpendicular (horizontal = X, vertical = Z)",
+      "result": "PASS",
+      "detail": "horizontal flange normal (1.0, 0.0, -0.0), vertical flange normal (0.0, 0.0, 1.0)"
+    },
+    {
+      "group": "External",
+      "check": "Bolt counts / flange dimensions",
+      "result": "PENDING",
+      "detail": "8-hole flanges are provisional (from the generated sheet, not certified)."
+    },
+    {
+      "group": "External",
+      "check": "No Racer assets",
+      "result": "PASS",
+      "detail": "0 names containing 'racer'"
+    },
+    {
+      "group": "External",
+      "check": "Physical body marking",
+      "result": "PENDING",
+      "detail": "No marking modelled: verified casting/label artwork was not supplied (none invented)."
+    },
+    {
+      "group": "Cinematic",
+      "check": "Brand spelled RAPPID VALVES",
+      "result": "PASS",
+      "detail": "RAPPID VALVES / OFFICIAL LOGO ARTWORK PENDING | ENGINEERED TO PREVENT BACKFLOW."
+    },
+    {
+      "group": "Cinematic",
+      "check": "Official logo artwork",
+      "result": "PENDING",
+      "detail": "RAPPID_LOGO_01 not supplied: end slate shows a labelled placeholder frame, the logo was not redrawn."
+    },
+    {
+      "group": "Mechanical",
+      "check": "Handwheel, spindle and closing device never move",
+      "result": "PASS",
+      "detail": "11 objects x 90 frames; moved: none"
+    },
+    {
+      "group": "Mechanical",
+      "check": "Disc is a rigid rotation about the hinge axis (Y) only",
+      "result": "PASS",
+      "detail": "hinge location constant, scale constant, X/Z rotation 0; disc parts parented rigidly to MSV_HINGE_01"
+    },
+    {
+      "group": "Mechanical",
+      "check": "Disc travel within stops (0 deg seated .. open stop)",
+      "result": "PASS",
+      "detail": "min 0.000 deg, max 68.000 deg (provisional open stop 68.0 deg)"
+    },
+    {
+      "group": "Mechanical",
+      "check": "Disc seated by frame 315 and held to 360",
+      "result": "PASS",
+      "detail": "first seated frame 315"
+    },
+    {
+      "group": "Mechanical",
+      "check": "No disc intersection with body, elbow, bonnet, closing device or seat (seat contact only when closed)",
+      "result": "PASS",
+      "detail": "150 frames sampled; hits: none"
+    },
+    {
+      "group": "Mechanical",
+      "check": "Manual closing device disengaged",
+      "result": "PASS",
+      "detail": "MSV_CLOSING_DEVICE_01 sits raised at the bonnet underside, above the disc's swept volume; handwheel motion NONE."
+    },
+    {
+      "group": "Mechanical",
+      "check": "Flow direction",
+      "result": "PENDING",
+      "detail": "Provisional: inlet = vertical connection, outlet = horizontal connection; swing disc hinged above the inlet seat. Needs RAPPID_SECTION_01 / CAD before approval."
+    },
+    {
+      "group": "Mechanical",
+      "check": "Disc geometry and hinge axis",
+      "result": "PENDING",
+      "detail": "Provisional: inlet = vertical connection, outlet = horizontal connection; swing disc hinged above the inlet seat. Needs RAPPID_SECTION_01 / CAD before approval."
+    },
+    {
+      "group": "Mechanical",
+      "check": "Seat orientation",
+      "result": "PENDING",
+      "detail": "Provisional: inlet = vertical connection, outlet = horizontal connection; swing disc hinged above the inlet seat. Needs RAPPID_SECTION_01 / CAD before approval."
+    },
+    {
+      "group": "Fluid",
+      "check": "Tracers stay inside the sealed flow path (pipe/elbow/body interior)",
+      "result": "PASS",
+      "detail": "7800 tracer samples over 39 frames, 0 outside the 50 mm-radius domain"
+    },
+    {
+      "group": "Fluid",
+      "check": "Tracers never pass through the disc",
+      "result": "PASS",
+      "detail": "frames with a tracer inside the disc: none"
+    },
+    {
+      "group": "Fluid",
+      "check": "No reverse through-flow past the seated disc",
+      "result": "PASS",
+      "detail": "0 tracer crossings of the seat plane (downstream -> upstream) after closure begins"
+    },
+    {
+      "group": "Fluid",
+      "check": "Forward flow continuous, then credible deceleration and reverse arrest",
+      "result": "PASS",
+      "detail": "forward 0.3 m/s from frame 150-181, decelerates to 0 by 240; reverse peaks 0.1 m/s at 270 and is arrested at 315 when the disc seats. Qualitative only - not CFD."
+    },
+    {
+      "group": "Fluid",
+      "check": "Water remains in both pipe sections after closure",
+      "result": "PASS",
+      "detail": "both water volumes render at frame 340"
+    },
+    {
+      "group": "Fluid",
+      "check": "No leakage / pressure claims",
+      "result": "PASS",
+      "detail": "No gauges, readings or leakage figures appear anywhere in the film."
+    },
+    {
+      "group": "Cinematic",
+      "check": "Exact runtime 450 frames @ 30 fps = 15.0 s",
+      "result": "PASS",
+      "detail": "1-450 @ 30"
+    },
+    {
+      "group": "Cinematic",
+      "check": "Five shots on markers bound to CAM_01..CAM_05",
+      "result": "PASS",
+      "detail": "1:CAM_01_HERO, 91:CAM_02_RIG, 181:CAM_03_PRESSURE, 271:CAM_04_DISC_MACRO, 361:CAM_05_FINAL"
+    },
+    {
+      "group": "Cinematic",
+      "check": "No camera collision with product geometry",
+      "result": "PASS",
+      "detail": "closest camera-to-product distance 0.717 m"
+    },
+    {
+      "group": "Cinematic",
+      "check": "Product never mirrored, moved or rescaled",
+      "result": "PASS",
+      "detail": "master empty static, positive scale; same orientation in every shot"
+    },
+    {
+      "group": "Cinematic",
+      "check": "Lighting constant across shots",
+      "result": "PASS",
+      "detail": "no animated lights"
+    },
+    {
+      "group": "Cinematic",
+      "check": "Section reveal frames 111-130, cleared on the cut to the hero at 361",
+      "result": "PASS",
+      "detail": "SECTION_CUTTER_01 keys: clear to 110, enters 111, at the centre plane by 130, removed at 361"
+    }
+  ],
+  "fails": 0,
+  "pending": 8,
+  "approved": false
+}
