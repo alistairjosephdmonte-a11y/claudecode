@@ -52,6 +52,7 @@ for o in OB:
         w = o.modifiers.new("WIRE_VIEW", "WIREFRAME")
         w.thickness, w.use_replace = 0.0012, True
 sc.render.resolution_x, sc.render.resolution_y = 1200, 1200
+sc.render.image_settings.file_format = "PNG"
 sc.render.film_transparent = False
 sc.world.color = (0.02, 0.03, 0.06)
 cd = bpy.data.cameras.new("ORTHO_TMP")
@@ -111,6 +112,7 @@ ms.render.engine = "CYCLES"
 ms.cycles.samples, ms.cycles.use_denoising, ms.cycles.device = 64, True, "CPU"
 ms.view_settings.view_transform, ms.view_settings.look = "AgX", "AgX - Medium High Contrast"
 ms.render.resolution_x, ms.render.resolution_y = 1600, 700
+ms.render.image_settings.file_format = "PNG"
 ms.render.filepath = os.path.join(DEL, "RAPPID_MATERIAL_PREVIEW.png")
 bpy.ops.render.render(write_still=True, scene=ms.name)
 print("wrote material preview")
