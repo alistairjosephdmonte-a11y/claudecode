@@ -739,7 +739,9 @@ BR = "10_BRANDING"
 slate = bpy.data.objects.new("BRAND_SLATE_ROOT", None)
 COLL[BR].objects.link(slate)
 slate.parent = c5
-slate.location = (0.105, 0.0, -1.0)       # in camera space: right-side negative space, 1 m in front of the lens
+SLATE_D = 3.8                             # on CAM_05's focus plane so DOF keeps the type sharp
+slate.location = (0.105 * SLATE_D, 0.0, -SLATE_D)
+slate.scale = (SLATE_D,) * 3
 txt_m = bpy.data.materials.new("MAT_BRAND_TEXT")
 txt_m.use_nodes = True
 nt = txt_m.node_tree
