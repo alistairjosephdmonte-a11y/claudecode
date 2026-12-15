@@ -1,0 +1,182 @@
+{
+ "name": "plum-goodness-45s",
+ "format": "9:16",
+ "brand": {
+  "name": "plum",
+  "mark": "assets/mark.png"
+ },
+ "theme": {
+  "accent": "#6A13A0",
+  "dark": "#170323",
+  "light": "#FBF8FD",
+  "ink": "#170323",
+  "paper": "#F3ECF8"
+ },
+ "music": {
+  "synth": true,
+  "bpm": 108
+ },
+ "vo": {
+  "lead": 0.3,
+  "post": 0.22,
+  "hold": 1.6
+ },
+ "scenes": [
+  {
+   "type": "text",
+   "bg": "dark",
+   "vo": "Ten steps. Twelve bottles.",
+   "dur": 1.65
+  },
+  {
+   "type": "text",
+   "bg": "dark",
+   "mode": "type",
+   "vo": "But do you know what's [inside them?]",
+   "dur": 1.85
+  },
+  {
+   "type": "hero",
+   "vo": "Meet"
+  },
+  {
+   "type": "logo",
+   "bg": "light",
+   "vo": "Plum. We have chemistry.",
+   "tagline": "we have *chemistry.*",
+   "dur": 2.25
+  },
+  {
+   "type": "text",
+   "bg": "light",
+   "vo": "India's first [100% vegan] beauty brand.",
+   "dur": 2.25
+  },
+  {
+   "type": "phone",
+   "bg": "lightglow",
+   "src": "assets/pdp-niacin.png",
+   "cam": "rise",
+   "status": false,
+   "vo": "Like the cult favourite [10% Niacinamide] serum.",
+   "dur": 2.65
+  },
+  {
+   "type": "cards",
+   "bg": "light",
+   "vo": "Clinically shown to fade acne marks in [two weeks.]",
+   "text": "Fades acne marks in [2 weeks.]",
+   "layout": "row",
+   "dur": 2.65,
+   "items": [
+    {
+     "src": "assets/p-niacin.jpg",
+     "at": 0.2
+    },
+    {
+     "src": "assets/p-niacin5.jpg",
+     "at": 0.9
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "bg": "dark",
+   "vo": "Four point five stars. {5,399} reviews.",
+   "text": "★ 4.5 stars. {5,399} reviews.",
+   "dur": 2.45
+  },
+  {
+   "type": "cards",
+   "bg": "light",
+   "vo": "Sunscreen that's [batch tested] for true SPF fifty.",
+   "text": "[Batch-tested] true SPF 50.",
+   "layout": "row",
+   "dur": 2.45,
+   "items": [
+    {
+     "src": "assets/p-spf.jpg",
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "bg": "lightglow",
+   "vo": "Glow serums. Barrier repair.",
+   "text": "Glow serums. *Barrier repair.*",
+   "layout": "fan",
+   "dur": 2.25,
+   "items": [
+    {
+     "src": "assets/p-vitc.jpg",
+     "at": 0.2
+    },
+    {
+     "src": "assets/p-cera.jpg",
+     "at": 0.8
+    },
+    {
+     "src": "assets/p-cera-chem.jpg",
+     "at": 1.4
+    }
+   ]
+  },
+  {
+   "type": "phone",
+   "bg": "light",
+   "src": "assets/plp-body.png",
+   "cam": "hero",
+   "flip": true,
+   "status": false,
+   "vo": "And body care that's _seriously addictive._",
+   "dur": 2.45
+  },
+  {
+   "type": "cards",
+   "bg": "light",
+   "vo": "Vanilla Caramello. Matcha But Disco.",
+   "text": "*Vanilla Caramello.* *Matcha But Disco.*",
+   "layout": "row",
+   "dur": 2.05,
+   "items": [
+    {
+     "src": "assets/p-lotion.jpg",
+     "at": 0.2
+    },
+    {
+     "src": "assets/p-matcha.jpg",
+     "at": 1.0
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "bg": "light",
+   "vo": "Skin. Hair. Body. All [science first.]",
+   "dur": 2.25
+  },
+  {
+   "type": "text",
+   "bg": "glow",
+   "vo": "Trusted by [two crore plus] bright faces.",
+   "text": "Trusted by [2 crore+] bright faces.",
+   "dur": 2.25
+  },
+  {
+   "type": "logo",
+   "bg": "light",
+   "vo": "Plum. Chemistry with heart.",
+   "tagline": "Chemistry with *heart.*",
+   "dur": 2.25
+  },
+  {
+   "type": "text",
+   "bg": "dark",
+   "vo": "Shop now at [plumgoodness.com]",
+   "say": "Shop now at plum goodness dot com",
+   "sub": "100% vegan · science-first",
+   "dur": 2.25
+  }
+ ]
+}
