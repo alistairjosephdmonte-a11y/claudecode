@@ -31,7 +31,7 @@ for i, f in enumerate(files):
     name = os.path.basename(f)[:-4]
     fr, shot = name[1:4], name[5:]
     d.text((x, y + h + 8), f"{shot}  f{fr}  {'ON' if int(fr) >= 156 else 'OFF'}", font=font, fill=(30, 30, 30))
-sheet.save(os.path.join(root, "deliverables", "POL_HSM_V23_QA_contact_sheet.jpg"), quality=90)
+sheet.save(os.path.join(root, "deliverables", "POL_HSM_V25_QA_contact_sheet.jpg"), quality=90)
 
 a = np.asarray(Image.open(os.path.join(src, "f155_F03.png")).convert("RGB")).astype(np.float32)
 b = np.asarray(Image.open(os.path.join(src, "f156_F03.png")).convert("RGB")).astype(np.float32)
@@ -52,7 +52,7 @@ for k, (im, lab) in enumerate(((a, "f155  OFF (rocker at end of travel)"), (b, "
     dc.text((12 + k * (hw + 12), hh + 22), lab, font=font, fill=(30, 30, 30))
 dc.text((12, hh + 62), f"mean luma {stats['f155_mean_luma']} -> {stats['f156_mean_luma']}   "
                        f"mean |diff| {stats['mean_abs_diff']} / 255", font=small, fill=(60, 60, 60))
-cmp_.save(os.path.join(root, "deliverables", "POL_HSM_V23_QA_f155_vs_f156.jpg"), quality=92)
-with open(os.path.join(root, "deliverables", "POL_HSM_V23_QA_f155_f156_stats.json"), "w") as fh:
+cmp_.save(os.path.join(root, "deliverables", "POL_HSM_V25_QA_f155_vs_f156.jpg"), quality=92)
+with open(os.path.join(root, "deliverables", "POL_HSM_V25_QA_f155_f156_stats.json"), "w") as fh:
     json.dump(stats, fh, indent=2)
 print(json.dumps(stats))
