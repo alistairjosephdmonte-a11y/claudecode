@@ -45,6 +45,11 @@ if mode == "wb":
     sc.view_settings.view_transform = "Standard"
     sc.view_settings.look = "None"
     sc.view_settings.exposure = 0.6
+    # software GL here: stencil shadows cost ~70 s per wide frame, so geometry proof uses cavity only
+    sc.display.render_aa = "5"
+    sc.display.shading.show_shadows = False
+    sc.display.shading.show_cavity = True
+    sc.display.shading.cavity_type = "SCREEN"
     os.makedirs(out, exist_ok=True)
     for f in range(f0, f1 + 1):
         prep(f)
