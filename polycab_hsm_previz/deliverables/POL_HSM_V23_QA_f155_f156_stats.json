@@ -1,0 +1,16 @@
+{
+  "f155_mean_luma": 132.48,
+  "f156_mean_luma": 136.97,
+  "mean_abs_diff": 4.1,
+  "f155_mean_rgb": [
+    144.68,
+    129.78,
+    124.96
+  ],
+  "f156_mean_rgb": [
+    153.38,
+    132.75,
+    127.32
+  ],
+  "camera": "CAM_F03 locked, identical exposure (AgX, 0 EV), identical white balance, motion blur off"
+}
