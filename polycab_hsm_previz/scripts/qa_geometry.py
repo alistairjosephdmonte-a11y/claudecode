@@ -1,8 +1,8 @@
 """Geometry and emitter QA on the saved previz scene.
 
-    blender -b scenes/POL_HSM_V23_METRIC_CAMERA_PREVIZ.blend --python scripts/qa_geometry.py
+    blender -b scenes/POL_HSM_V25_METRIC_CAMERA_PREVIZ.blend --python scripts/qa_geometry.py
 
-Writes deliverables/POL_HSM_V23_QA_geometry.json:
+Writes deliverables/POL_HSM_V25_QA_geometry.json:
 - cove tape sightline from every camera at its first and last frame (ray cast to points along each tape),
 - camera clearance from walls/objects, light inventory (exactly four spots), emitter inventory at f000/f563,
 - Gliss envelopes, fan-to-fixture spacing, topper-to-aperture clearance, 30 deg footprint.
@@ -18,7 +18,9 @@ from mathutils import Vector
 sc = bpy.context.scene
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 bpy.data.collections["ACTOR_PROXIES"].hide_render = True
-for ob in bpy.data.collections["ACTOR_PROXIES"].all_objects:
+for ob in [o for o in bpy.data.objects if o.users_collection and any(
+        c.name == "ACTOR_PROXIES" or c.name in {ch.name for ch in bpy.data.collections["ACTOR_PROXIES"].children_recursive}
+        for c in o.users_collection)]:
     ob.hide_viewport = True
 dg = bpy.context.evaluated_depsgraph_get()
 tapes = [o for o in bpy.data.collections["COVE"].objects if o.name.startswith("Cove_LED_Tape")]
@@ -105,7 +107,7 @@ rep = {
     "aperture_to_topper_clearance_m": round(3.01 - star_top, 4),
     "beam_footprint_at_topper_m_30deg": round(2 * (3.01 - star_top) * math.tan(math.radians(15)), 3),
 }
-with open(os.path.join(root, "deliverables", "POL_HSM_V23_QA_geometry.json"), "w") as fh:
+with open(os.path.join(root, "deliverables", "POL_HSM_V25_QA_geometry.json"), "w") as fh:
     json.dump(rep, fh, indent=2)
 print("QA tape visible:", rep["cove_tape_visible_anywhere"], "spots", rep["spot_count"],
       "min clearance", min(c["nearest_surface_m_axis_rays"] for c in clear), "topper", rep["star_topper_top_z"],

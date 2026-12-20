@@ -1,9 +1,9 @@
-"""POL HSM Film 01 V23: metric camera, product and lighting previz scene.
+"""POL HSM Film 01 V25: metric camera, product and lighting previz scene.
 
     blender -b --factory-startup --python scripts/build_previz.py
 
-Writes scenes/POL_HSM_V23_METRIC_CAMERA_PREVIZ.blend and deliverables/POL_HSM_V23_CAMERA_AND_LIGHT_STATE.json.
-Metres, +X screen-right from entry, +Y toward balcony, +Z up. All numbers follow the V23 previz prompt; where the
+Writes scenes/POL_HSM_V25_METRIC_CAMERA_PREVIZ.blend and deliverables/POL_HSM_V25_CAMERA_AND_LIGHT_STATE.json.
+Metres, +X screen-right from entry, +Y toward balcony, +Z up. All numbers follow the V25 previz prompt (V23 geometry and cameras, V24 switch, V25 twilight); where the
 build departs from a prompt coordinate the reason is written into the JSON "adjustments" list.
 """
 
@@ -17,8 +17,9 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-OUT_BLEND = os.path.join(ROOT, "scenes", "POL_HSM_V23_METRIC_CAMERA_PREVIZ.blend")
-OUT_JSON = os.path.join(ROOT, "deliverables", "POL_HSM_V23_CAMERA_AND_LIGHT_STATE.json")
+VERSION = "V25"
+OUT_BLEND = os.path.join(ROOT, "scenes", f"POL_HSM_{VERSION}_METRIC_CAMERA_PREVIZ.blend")
+OUT_JSON = os.path.join(ROOT, "deliverables", f"POL_HSM_{VERSION}_CAMERA_AND_LIGHT_STATE.json")
 
 FPS = 24
 LAST = 695
@@ -45,7 +46,11 @@ GLISS_SPOT_W = round(4 * math.pi * (960 * BEAM_FRACTION / OMEGA) / 683, 1)
 COVE_W_PER_M = 4.0                  # Blender W per metre of tape proxy, tuned for a soft wash (not photometric)
 TIP_EMISSION = 60.0
 COB_EMISSION = 400.0
-WINDOW_W = 120.0
+# V25 early twilight: natural ambient lifted ~0.85 stop over V23 (visual calibration to the V25 board, not a
+# measured value). Applied once to sky, world and glazing bounce; exposure, WB and grade stay fixed for all frames.
+AMBIENT_STOPS = 0.85
+AMB = 2 ** AMBIENT_STOPS
+WINDOW_W = 120.0 * AMB
 
 rng = np.random.default_rng(23)
 COLS = {}
@@ -382,7 +387,7 @@ def sky_mat():
     e.color = (*srgb((170, 156, 190)), 1)                    # lavender
     nt.links.new(mr.outputs["Result"], ramp.inputs["Fac"])
     em = nt.nodes.new("ShaderNodeEmission")
-    em.inputs["Strength"].default_value = 2.2
+    em.inputs["Strength"].default_value = 2.2 * AMB
     nt.links.new(ramp.outputs["Color"], em.inputs["Color"])
     nt.links.new(em.outputs["Emission"], nt.nodes["Material Output"].inputs["Surface"])
     m.diffuse_color = (*srgb((170, 156, 190)), 1)
@@ -979,7 +984,7 @@ def ambient():
     w.use_nodes = True
     bg = w.node_tree.nodes["Background"]
     bg.inputs["Color"].default_value = (*srgb((128, 128, 160)), 1)
-    bg.inputs["Strength"].default_value = 0.3
+    bg.inputs["Strength"].default_value = 0.3 * AMB
     w.color = srgb((128, 128, 160))
     ld = bpy.data.lights.new("Ambient_Glazing_Dusk", "AREA")
     ld.shape = "RECTANGLE"
@@ -1094,12 +1099,9 @@ def resolve_shots(f07):
     for s in SHOTS:
         sid, f0, f1, lens, l0, l1, t0, t1, fs, st = s
         if sid == "F03":
-            prompt = Vector((4.23, 4.82, 1.21))
-            d = (prompt - SWITCH_C).normalized()
-            l0 = l1 = tuple(round(v, 4) for v in SWITCH_C + d * 0.42)
-            ADJUST.append({"shot": "F03", "prompt_camera": list(prompt), "used_camera": list(l0),
-                           "why": "Moved from 0.585 m to 0.42 m along the same sightline so the 86 mm plate fills the "
-                                  "V23 insert framing at 45 mm (prompt: 'adjust proximity for V23 framing')."})
+            # V25: the corrected physical insert uses the locked prompt camera as given (0.585 m from the plate),
+            # which also keeps the adjacent pillar spill in frame. V23 had moved it in to 0.42 m.
+            l0 = l1 = (4.23, 4.82, 1.21)
         if sid == "F07":
             l0, l1, t0, t1 = f07
         if sid == "F11":
@@ -1293,7 +1295,12 @@ def write_json(sc, shots, cams, gl, dims, qa, rocker_keys, nodes_tree, len_tree,
                       "(POL_HSM_END_V05) held static. Not built in Blender; plates carry black placeholder frames."})
     data = {
         "project": "POLYCAB CHRISTMAS 2026 | HSM INDOOR | READY FOR SANTA | ONE CLICK",
-        "version": "V23 metric camera, product and lighting previz",
+        "version": f"{VERSION} luxury twilight lighting lock: metric camera, product and lighting previz",
+        "ambient_calibration": {"stops_over_v23": AMBIENT_STOPS, "sky_emission": round(2.2 * AMB, 3),
+                                "world_strength": round(0.3 * AMB, 3), "glazing_bounce_W": round(WINDOW_W, 1),
+                                "exposure": 0.0, "white_balance": "none (fixed)", "look": "AgX Medium High Contrast",
+                                "note": "visual calibration to the V25 board (target 0.7-1 stop brighter), locked "
+                                        "for every frame incl. f155/f156; not a measured value"},
         "timeline": {"fps": FPS, "frames": [0, LAST], "total_frames": LAST + 1, "narrative": [0, NARR_END],
                      "end_slate": [NARR_END + 1, LAST], "resolution": [1080, 1920]},
         "units": "metres, scale 1.0; +X screen-right from entry, +Y toward balcony, +Z up",
@@ -1347,9 +1354,10 @@ def write_json(sc, shots, cams, gl, dims, qa, rocker_keys, nodes_tree, len_tree,
 
 
 ASSUME += [
-    "Supplied for this build: the V23 prompt text and the V23 storyboard image only. Not supplied: ENV V12, CHAR "
+    "Supplied for this build: the V25 prompt text and the V25 storyboard image only. Not supplied: ENV V12, CHAR "
     "V07, P-64514 packshots, led_catalogue_2024.pdf, Tiny Star R1_1_1.png / YELLOW.jpg, END V05 slate. Geometry "
     "below is built from the prompt's numbers and the storyboard, not traced from those references.",
+    "V25 ambient: +0.85 stop over V23 on sky, world and glazing bounce, judged against the V25 board only.",
     "Gliss inner profile (bowl curve, bowl 20 mm deep, 12-facet silver cup 69-63 mm below the ceiling, COB 28 mm above the aperture) is an approximate "
     "lathe matched to the storyboard F04 look; outer 74 x 90 mm envelope is exact. Needs client CAD for beauty.",
     "Gliss photometry: spot approximation, power derived from nominal lumens and an assumed 70 % beam fraction.",
