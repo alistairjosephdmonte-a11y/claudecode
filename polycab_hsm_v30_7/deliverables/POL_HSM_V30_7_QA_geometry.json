@@ -1,0 +1,619 @@
+{
+  "cove_tape_sightlines": [
+    {
+      "shot": "F01",
+      "frame": 1,
+      "camera": [
+        2.5,
+        -2.05,
+        1.48
+      ],
+      "tape_points_tested": 164,
+      "tape_points_visible": 0
+    },
+    {
+      "shot": "F01",
+      "frame": 84,
+      "camera": [
+        2.5,
+        -1.8,
+        1.48
+      ],
+      "tape_points_tested": 164,
+      "tape_points_visible": 0
+    },
+    {
+      "shot": "F02",
+      "frame": 85,
+      "camera": [
+        2.55,
+        3.65,
+        1.36
+      ],
+      "tape_points_tested": 164,
+      "tape_points_visible": 0
+    },
+    {
+      "shot": "F02",
+      "frame": 144,
+      "camera": [
+        2.5,
+        3.7,
+        1.36
+      ],
+      "tape_points_tested": 164,
+      "tape_points_visible": 0
+    },
+    {
+      "shot": "F03",
+      "frame": 145,
+      "camera": [
+        4.41,
+        4.861,
+        1.207
+      ],
+      "tape_points_tested": 164,
+      "tape_points_visible": 0
+    },
+    {
+      "shot": "F03",
+      "frame": 180,
+      "camera": [
+        4.41,
+        4.861,
+        1.207
+      ],
+      "tape_points_tested": 164,
+      "tape_points_visible": 0
+    },
+    {
+      "shot": "F04",
+      "frame": 181,
+      "camera": [
+        1.118,
+        5.95,
+        2.82
+      ],
+      "tape_points_tested": 164,
+      "tape_points_visible": 0
+    },
+    {
+      "shot": "F04",
+      "frame": 228,
+      "camera": [
+        1.182,
+        5.95,
+        2.82
+      ],
+      "tape_points_tested": 164,
+      "tape_points_visible": 0
+    },
+    {
+      "shot": "F05",
+      "frame": 229,
+      "camera": [
+        2.1,
+        4.55,
+        1.75
+      ],
+      "tape_points_tested": 164,
+      "tape_points_visible": 0
+    },
+    {
+      "shot": "F05",
+      "frame": 264,
+      "camera": [
+        2.1,
+        4.55,
+        1.75
+      ],
+      "tape_points_tested": 164,
+      "tape_points_visible": 0
+    },
+    {
+      "shot": "F06",
+      "frame": 265,
+      "camera": [
+        1.42,
+        3.0,
+        1.25
+      ],
+      "tape_points_tested": 164,
+      "tape_points_visible": 0
+    },
+    {
+      "shot": "F06",
+      "frame": 300,
+      "camera": [
+        1.42,
+        3.2,
+        1.25
+      ],
+      "tape_points_tested": 164,
+      "tape_points_visible": 0
+    },
+    {
+      "shot": "F07",
+      "frame": 301,
+      "camera": [
+        1.743,
+        5.45,
+        1.56
+      ],
+      "tape_points_tested": 164,
+      "tape_points_visible": 0
+    },
+    {
+      "shot": "F07",
+      "frame": 360,
+      "camera": [
+        1.855,
+        5.45,
+        1.56
+      ],
+      "tape_points_tested": 164,
+      "tape_points_visible": 0
+    },
+    {
+      "shot": "F08",
+      "frame": 361,
+      "camera": [
+        0.95,
+        3.0,
+        2.48
+      ],
+      "tape_points_tested": 164,
+      "tape_points_visible": 0
+    },
+    {
+      "shot": "F08",
+      "frame": 396,
+      "camera": [
+        0.95,
+        3.17,
+        2.48
+      ],
+      "tape_points_tested": 164,
+      "tape_points_visible": 0
+    },
+    {
+      "shot": "F09",
+      "frame": 397,
+      "camera": [
+        2.5,
+        -2.5,
+        1.6
+      ],
+      "tape_points_tested": 164,
+      "tape_points_visible": 0
+    },
+    {
+      "shot": "F09",
+      "frame": 456,
+      "camera": [
+        2.5,
+        -2.38,
+        1.6
+      ],
+      "tape_points_tested": 164,
+      "tape_points_visible": 0
+    },
+    {
+      "shot": "F10",
+      "frame": 457,
+      "camera": [
+        2.5,
+        -2.0,
+        1.48
+      ],
+      "tape_points_tested": 164,
+      "tape_points_visible": 0
+    },
+    {
+      "shot": "F10",
+      "frame": 516,
+      "camera": [
+        2.5,
+        -2.3,
+        1.48
+      ],
+      "tape_points_tested": 164,
+      "tape_points_visible": 0
+    },
+    {
+      "shot": "F11",
+      "frame": 517,
+      "camera": [
+        2.18,
+        3.18,
+        1.25
+      ],
+      "tape_points_tested": 164,
+      "tape_points_visible": 0
+    },
+    {
+      "shot": "F11",
+      "frame": 564,
+      "camera": [
+        2.228,
+        3.194,
+        1.25
+      ],
+      "tape_points_tested": 164,
+      "tape_points_visible": 0
+    }
+  ],
+  "cove_tape_visible_anywhere": false,
+  "camera_clearance": [
+    {
+      "shot": "F01",
+      "frame": 1,
+      "nearest_surface_m_axis_rays": 0.61
+    },
+    {
+      "shot": "F01",
+      "frame": 84,
+      "nearest_surface_m_axis_rays": 0.86
+    },
+    {
+      "shot": "F02",
+      "frame": 85,
+      "nearest_surface_m_axis_rays": 0.96
+    },
+    {
+      "shot": "F02",
+      "frame": 144,
+      "nearest_surface_m_axis_rays": 0.96
+    },
+    {
+      "shot": "F03",
+      "frame": 145,
+      "nearest_surface_m_axis_rays": 0.39
+    },
+    {
+      "shot": "F03",
+      "frame": 180,
+      "nearest_surface_m_axis_rays": 0.39
+    },
+    {
+      "shot": "F04",
+      "frame": 181,
+      "nearest_surface_m_axis_rays": 0.28
+    },
+    {
+      "shot": "F04",
+      "frame": 228,
+      "nearest_surface_m_axis_rays": 0.28
+    },
+    {
+      "shot": "F05",
+      "frame": 229,
+      "nearest_surface_m_axis_rays": 1.35
+    },
+    {
+      "shot": "F05",
+      "frame": 264,
+      "nearest_surface_m_axis_rays": 1.35
+    },
+    {
+      "shot": "F06",
+      "frame": 265,
+      "nearest_surface_m_axis_rays": 1.25
+    },
+    {
+      "shot": "F06",
+      "frame": 300,
+      "nearest_surface_m_axis_rays": 1.25
+    },
+    {
+      "shot": "F07",
+      "frame": 301,
+      "nearest_surface_m_axis_rays": 1.26
+    },
+    {
+      "shot": "F07",
+      "frame": 360,
+      "nearest_surface_m_axis_rays": 1.54
+    },
+    {
+      "shot": "F08",
+      "frame": 361,
+      "nearest_surface_m_axis_rays": 0.62
+    },
+    {
+      "shot": "F08",
+      "frame": 396,
+      "nearest_surface_m_axis_rays": 0.62
+    },
+    {
+      "shot": "F09",
+      "frame": 397,
+      "nearest_surface_m_axis_rays": 0.16
+    },
+    {
+      "shot": "F09",
+      "frame": 456,
+      "nearest_surface_m_axis_rays": 0.28
+    },
+    {
+      "shot": "F10",
+      "frame": 457,
+      "nearest_surface_m_axis_rays": 0.66
+    },
+    {
+      "shot": "F10",
+      "frame": 516,
+      "nearest_surface_m_axis_rays": 0.36
+    },
+    {
+      "shot": "F11",
+      "frame": 517,
+      "nearest_surface_m_axis_rays": 1.238
+    },
+    {
+      "shot": "F11",
+      "frame": 564,
+      "nearest_surface_m_axis_rays": 0.85
+    }
+  ],
+  "lights": [
+    {
+      "name": "Ambient_Glazing_Dusk",
+      "type": "AREA",
+      "collection": "ROOM_AMBIENT"
+    },
+    {
+      "name": "Cove_Strip_Proxy_B",
+      "type": "AREA",
+      "collection": "COVE"
+    },
+    {
+      "name": "Cove_Strip_Proxy_F",
+      "type": "AREA",
+      "collection": "COVE"
+    },
+    {
+      "name": "Cove_Strip_Proxy_L",
+      "type": "AREA",
+      "collection": "COVE"
+    },
+    {
+      "name": "Cove_Strip_Proxy_R",
+      "type": "AREA",
+      "collection": "COVE"
+    },
+    {
+      "name": "GLISS_1_Spot_30deg",
+      "type": "SPOT",
+      "collection": "GLISS_MASTER"
+    },
+    {
+      "name": "GLISS_2_Spot_30deg",
+      "type": "SPOT",
+      "collection": "GLISS_MASTER"
+    },
+    {
+      "name": "GLISS_3_Spot_30deg",
+      "type": "SPOT",
+      "collection": "GLISS_MASTER"
+    },
+    {
+      "name": "GLISS_4_Spot_30deg",
+      "type": "SPOT",
+      "collection": "GLISS_MASTER"
+    }
+  ],
+  "spot_count": 4,
+  "gliss_mesh_objects": [
+    {
+      "name": "GLISS_1_FRL",
+      "mesh": "GLISS_12W_P64514_MASTER",
+      "dims_m": [
+        0.074,
+        0.074,
+        0.09
+      ]
+    },
+    {
+      "name": "GLISS_2_FRR",
+      "mesh": "GLISS_12W_P64514_MASTER",
+      "dims_m": [
+        0.074,
+        0.074,
+        0.09
+      ]
+    },
+    {
+      "name": "GLISS_3_RRL",
+      "mesh": "GLISS_12W_P64514_MASTER",
+      "dims_m": [
+        0.074,
+        0.074,
+        0.09
+      ]
+    },
+    {
+      "name": "GLISS_4_RRR",
+      "mesh": "GLISS_12W_P64514_MASTER",
+      "dims_m": [
+        0.074,
+        0.074,
+        0.09
+      ]
+    }
+  ],
+  "emitters_f000": [
+    {
+      "material": "MAT_Dusk_Sky_Backdrop",
+      "strength": 2.200000047683716
+    }
+  ],
+  "light_W_f000": {
+    "Ambient_Glazing_Dusk": 120.0,
+    "Cove_Strip_Proxy_B": 0.0,
+    "Cove_Strip_Proxy_F": 0.0,
+    "Cove_Strip_Proxy_L": 0.0,
+    "Cove_Strip_Proxy_R": 0.0,
+    "GLISS_1_Spot_30deg": 0.0,
+    "GLISS_2_Spot_30deg": 0.0,
+    "GLISS_3_Spot_30deg": 0.0,
+    "GLISS_4_Spot_30deg": 0.0
+  },
+  "emitters_f155": [
+    {
+      "material": "MAT_Dusk_Sky_Backdrop",
+      "strength": 2.200000047683716
+    }
+  ],
+  "light_W_f155": {
+    "Ambient_Glazing_Dusk": 120.0,
+    "Cove_Strip_Proxy_B": 0.0,
+    "Cove_Strip_Proxy_F": 0.0,
+    "Cove_Strip_Proxy_L": 0.0,
+    "Cove_Strip_Proxy_R": 0.0,
+    "GLISS_1_Spot_30deg": 0.0,
+    "GLISS_2_Spot_30deg": 0.0,
+    "GLISS_3_Spot_30deg": 0.0,
+    "GLISS_4_Spot_30deg": 0.0
+  },
+  "emitters_f156": [
+    {
+      "material": "MAT_Cove_LED_Tape",
+      "strength": 20.0
+    },
+    {
+      "material": "MAT_Dusk_Sky_Backdrop",
+      "strength": 2.200000047683716
+    },
+    {
+      "material": "MAT_Gliss_COB_3000K",
+      "strength": 400.0
+    },
+    {
+      "material": "MAT_TinyStar_Tip_WarmYellow",
+      "strength": 60.0
+    }
+  ],
+  "light_W_f156": {
+    "Ambient_Glazing_Dusk": 120.0,
+    "Cove_Strip_Proxy_B": 16.64,
+    "Cove_Strip_Proxy_F": 16.64,
+    "Cove_Strip_Proxy_L": 28.64,
+    "Cove_Strip_Proxy_R": 28.64,
+    "GLISS_1_Spot_30deg": 57.8,
+    "GLISS_2_Spot_30deg": 57.8,
+    "GLISS_3_Spot_30deg": 57.8,
+    "GLISS_4_Spot_30deg": 57.8
+  },
+  "emitters_f563": [
+    {
+      "material": "MAT_Cove_LED_Tape",
+      "strength": 20.0
+    },
+    {
+      "material": "MAT_Dusk_Sky_Backdrop",
+      "strength": 2.200000047683716
+    },
+    {
+      "material": "MAT_Gliss_COB_3000K",
+      "strength": 400.0
+    },
+    {
+      "material": "MAT_TinyStar_Tip_WarmYellow",
+      "strength": 60.0
+    }
+  ],
+  "light_W_f563": {
+    "Ambient_Glazing_Dusk": 120.0,
+    "Cove_Strip_Proxy_B": 16.64,
+    "Cove_Strip_Proxy_F": 16.64,
+    "Cove_Strip_Proxy_L": 28.64,
+    "Cove_Strip_Proxy_R": 28.64,
+    "GLISS_1_Spot_30deg": 57.8,
+    "GLISS_2_Spot_30deg": 57.8,
+    "GLISS_3_Spot_30deg": 57.8,
+    "GLISS_4_Spot_30deg": 57.8
+  },
+  "fan_material_emission_values_f000_f155_f156_f563": [
+    0.0
+  ],
+  "fan_animated_objects": [],
+  "fan_indicator_lenses": 8,
+  "f09_framing": [
+    {
+      "blender_frame": 397,
+      "Gliss_1": {
+        "u_min": 0.103,
+        "u_max": 0.103,
+        "v_min": 0.61,
+        "v_max": 0.61
+      },
+      "Gliss_2": {
+        "u_min": 0.897,
+        "u_max": 0.897,
+        "v_min": 0.61,
+        "v_max": 0.61
+      },
+      "Gliss_3": {
+        "u_min": 0.29,
+        "u_max": 0.29,
+        "v_min": 0.491,
+        "v_max": 0.491
+      },
+      "Gliss_4": {
+        "u_min": 0.71,
+        "u_max": 0.71,
+        "v_min": 0.491,
+        "v_max": 0.491
+      },
+      "fan_bbox_corners": {
+        "u_min": 0.39,
+        "u_max": 0.61,
+        "v_min": 0.484,
+        "v_max": 0.534
+      },
+      "all_inside_with_3pct_margin": true
+    },
+    {
+      "blender_frame": 456,
+      "Gliss_1": {
+        "u_min": 0.093,
+        "u_max": 0.093,
+        "v_min": 0.614,
+        "v_max": 0.614
+      },
+      "Gliss_2": {
+        "u_min": 0.907,
+        "u_max": 0.907,
+        "v_min": 0.614,
+        "v_max": 0.614
+      },
+      "Gliss_3": {
+        "u_min": 0.287,
+        "u_max": 0.287,
+        "v_min": 0.49,
+        "v_max": 0.49
+      },
+      "Gliss_4": {
+        "u_min": 0.713,
+        "u_max": 0.713,
+        "v_min": 0.49,
+        "v_max": 0.49
+      },
+      "fan_bbox_corners": {
+        "u_min": 0.388,
+        "u_max": 0.612,
+        "v_min": 0.483,
+        "v_max": 0.534
+      },
+      "all_inside_with_3pct_margin": true
+    }
+  ],
+  "non_product_emitters_note": "MAT_Dusk_Sky_Backdrop is the exterior sky plate (ambient); every other emitter at f563 is a product channel keyed by the master state",
+  "fan_blade_tip_radius_m": 0.6,
+  "fan_tip_to_nearest_gliss_m": 1.918,
+  "star_topper_top_z": 2.3978,
+  "gliss_aperture_z": 3.01,
+  "aperture_to_topper_clearance_m": 0.6122,
+  "beam_footprint_at_topper_m_30deg": 0.328
+}

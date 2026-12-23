@@ -1,0 +1,533 @@
+{
+  "film": "POLYCAB CHRISTMAS 2026 | FILM 02 KERALA OUTDOOR",
+  "version": "V21.4 metric camera, product and lighting previz",
+  "units": "metres; +X screen-right from the gate, +Y gate to house, +Z up",
+  "format": {
+    "res": [
+      1080,
+      1920
+    ],
+    "fps": 24,
+    "displayed_frames": "f000-f575 (576)",
+    "blender_frames": "1-576 (displayed + 1)",
+    "narrative": "f000-f515",
+    "end_artwork": "f516-f575 inserted in edit (plate holds black)"
+  },
+  "light_state": {
+    "master": "STATE_MASTER_ONE_CLICK['master_on']",
+    "off": "f000-f167",
+    "on": "f168-f575",
+    "interpolation": "CONSTANT",
+    "channels": [
+      {
+        "label": "vigaro_upper_yellow_emission",
+        "on": 28.0
+      },
+      {
+        "label": "vigaro_lower_blue_emission",
+        "on": 30.0
+      },
+      {
+        "label": "rope_light_emission",
+        "on": 40.0
+      },
+      {
+        "label": "tiny_star_tip_emission",
+        "on": 60.0
+      },
+      {
+        "label": "gable_star_led_emission",
+        "on": 60.0
+      },
+      {
+        "label": "rope_area_Front_W",
+        "on": 80.4
+      },
+      {
+        "label": "rope_area_Upper_W",
+        "on": 51.6
+      },
+      {
+        "label": "vigaro_L_Upper_Yellow_W",
+        "on": 3.0
+      },
+      {
+        "label": "vigaro_L_Lower_Blue_W",
+        "on": 2.0
+      },
+      {
+        "label": "vigaro_R_Upper_Yellow_W",
+        "on": 3.0
+      },
+      {
+        "label": "vigaro_R_Lower_Blue_W",
+        "on": 2.0
+      }
+    ],
+    "verification": {
+      "frames_checked": 576,
+      "mismatch_count": 0,
+      "channels": [
+        "vigaro_upper_yellow_emission",
+        "vigaro_lower_blue_emission",
+        "rope_light_emission",
+        "tiny_star_tip_emission",
+        "gable_star_led_emission",
+        "rope_area_Front_W",
+        "rope_area_Upper_W",
+        "vigaro_L_Upper_Yellow_W",
+        "vigaro_L_Lower_Blue_W",
+        "vigaro_R_Upper_Yellow_W",
+        "vigaro_R_Lower_Blue_W"
+      ]
+    }
+  },
+  "switch": {
+    "centre_m": [
+      1.15,
+      18.49,
+      1.55
+    ],
+    "faces": "-Y",
+    "plate": "walnut, horizontal grain, 120 x 86 mm (proportion estimate)",
+    "rockers": "adjacent pair screen-left static, isolated rocker screen-right operated",
+    "hinge": "world X through the isolated rocker",
+    "convention": "OFF +2.6 deg about X, ON -2.6 deg: UNVERIFIED, replace with measured states",
+    "keys_displayed": [
+      {
+        "frame": 0,
+        "deg": 2.6,
+        "interp": "CONSTANT"
+      },
+      {
+        "frame": 155,
+        "deg": 2.6,
+        "interp": "LINEAR"
+      },
+      {
+        "frame": 167,
+        "deg": 0.312,
+        "interp": "CONSTANT"
+      },
+      {
+        "frame": 168,
+        "deg": -2.6,
+        "interp": "CONSTANT"
+      },
+      {
+        "frame": 575,
+        "deg": -2.6,
+        "interp": "CONSTANT"
+      }
+    ],
+    "insert": "F03 source take rendered f132-f191 from CAM_F03 (separate file); timeline cuts at f168"
+  },
+  "geometry": {
+    "veranda_floor_z": 0.45,
+    "door_wall_y": 18.5,
+    "pillars_x": [
+      -4.5,
+      -1.5,
+      1.5,
+      4.5
+    ],
+    "lower_eave_z": 3.45,
+    "upper_eave_z": 6.6,
+    "gate_piers": {
+      "x": [
+        -2.1,
+        2.1
+      ],
+      "y": 0.0,
+      "height_m": 1.45
+    },
+    "gate_leaves": "fixed open 90 deg along drive sides, no keys",
+    "gable_star": {
+      "centre_m": [
+        0.0,
+        19.09,
+        7.85
+      ],
+      "outer_radius_m": 0.48,
+      "led_count_proxy": 57
+    },
+    "tree": {
+      "centre_m": [
+        3.549999952316284,
+        14.600000381469727,
+        0.0
+      ],
+      "height_m": 2.3,
+      "tiny_star_wire_m": 39.3
+    },
+    "tiny_star_tip_counts": {
+      "veranda_swag_0": 10,
+      "veranda_swag_1": 18,
+      "veranda_swag_2": 18,
+      "veranda_swag_3": 18,
+      "veranda_swag_4": 10,
+      "pillar_-4.5": 50,
+      "pillar_-1.5": 50,
+      "pillar_+1.5": 50,
+      "pillar_+4.5": 50,
+      "door_garland": 34,
+      "gate_pier_L": 48,
+      "gate_pier_R": 48,
+      "tree": 219
+    }
+  },
+  "cameras": [
+    {
+      "id": "F01",
+      "frames_displayed": [
+        0,
+        83
+      ],
+      "frames_blender": [
+        1,
+        84
+      ],
+      "lens_mm": 38,
+      "sensor": "36 mm vertical fit",
+      "fstop": 5.6,
+      "start": {
+        "loc": [
+          0.0,
+          11.2,
+          2.0
+        ],
+        "target": [
+          0.1,
+          18.5,
+          1.85
+        ]
+      },
+      "end": {
+        "loc": [
+          0.0,
+          11.6,
+          2.0
+        ],
+        "target": [
+          0.1,
+          18.5,
+          1.85
+        ]
+      }
+    },
+    {
+      "id": "F02",
+      "frames_displayed": [
+        84,
+        131
+      ],
+      "frames_blender": [
+        85,
+        132
+      ],
+      "lens_mm": 60,
+      "sensor": "36 mm vertical fit",
+      "fstop": 2.8,
+      "start": {
+        "loc": [
+          -0.75,
+          15.85,
+          1.72
+        ],
+        "target": [
+          0.55,
+          17.75,
+          1.62
+        ]
+      },
+      "end": {
+        "loc": [
+          -0.7,
+          16.05,
+          1.72
+        ],
+        "target": [
+          0.55,
+          17.75,
+          1.62
+        ]
+      }
+    },
+    {
+      "id": "F03",
+      "frames_displayed": [
+        132,
+        167
+      ],
+      "frames_blender": [
+        133,
+        168
+      ],
+      "lens_mm": 55,
+      "sensor": "36 mm vertical fit",
+      "fstop": 4.0,
+      "start": {
+        "loc": [
+          0.35,
+          16.45,
+          1.72
+        ],
+        "target": [
+          1.05,
+          18.5,
+          1.45
+        ]
+      },
+      "end": {
+        "loc": [
+          0.35,
+          16.45,
+          1.72
+        ],
+        "target": [
+          1.05,
+          18.5,
+          1.45
+        ]
+      }
+    },
+    {
+      "id": "F04",
+      "frames_displayed": [
+        168,
+        227
+      ],
+      "frames_blender": [
+        169,
+        228
+      ],
+      "lens_mm": 32,
+      "sensor": "36 mm vertical fit",
+      "fstop": 8.0,
+      "start": {
+        "loc": [
+          0.0,
+          -7.0,
+          1.55
+        ],
+        "target": [
+          0.0,
+          16.0,
+          3.6
+        ]
+      },
+      "end": {
+        "loc": [
+          0.0,
+          -6.85,
+          1.56
+        ],
+        "target": [
+          0.0,
+          16.0,
+          3.6
+        ]
+      }
+    },
+    {
+      "id": "F05",
+      "frames_displayed": [
+        228,
+        275
+      ],
+      "frames_blender": [
+        229,
+        276
+      ],
+      "lens_mm": 75,
+      "sensor": "36 mm vertical fit",
+      "fstop": 2.8,
+      "start": {
+        "loc": [
+          -1.95,
+          14.0,
+          2.35
+        ],
+        "target": [
+          -1.65,
+          15.4,
+          3.22
+        ]
+      },
+      "end": {
+        "loc": [
+          -1.15,
+          14.0,
+          2.35
+        ],
+        "target": [
+          -0.85,
+          15.4,
+          3.22
+        ]
+      }
+    },
+    {
+      "id": "F06",
+      "frames_displayed": [
+        276,
+        335
+      ],
+      "frames_blender": [
+        277,
+        336
+      ],
+      "lens_mm": 70,
+      "sensor": "36 mm vertical fit",
+      "fstop": 4.0,
+      "start": {
+        "loc": [
+          3.55,
+          -3.45,
+          1.2
+        ],
+        "target": [
+          2.05,
+          0.0,
+          1.57
+        ]
+      },
+      "end": {
+        "loc": [
+          3.46,
+          -3.27,
+          1.21
+        ],
+        "target": [
+          2.05,
+          0.0,
+          1.57
+        ]
+      }
+    },
+    {
+      "id": "F07",
+      "frames_displayed": [
+        336,
+        383
+      ],
+      "frames_blender": [
+        337,
+        384
+      ],
+      "lens_mm": 95,
+      "sensor": "36 mm vertical fit",
+      "fstop": 2.8,
+      "start": {
+        "loc": [
+          3.0266,
+          13.625,
+          1.3576
+        ],
+        "target": [
+          3.2995,
+          14.207,
+          1.2612
+        ]
+      },
+      "end": {
+        "loc": [
+          3.1353,
+          13.574,
+          1.3576
+        ],
+        "target": [
+          3.4081,
+          14.156,
+          1.2612
+        ]
+      }
+    },
+    {
+      "id": "F08",
+      "frames_displayed": [
+        384,
+        455
+      ],
+      "frames_blender": [
+        385,
+        456
+      ],
+      "lens_mm": 50,
+      "sensor": "36 mm vertical fit",
+      "fstop": 2.8,
+      "start": {
+        "loc": [
+          -0.55,
+          16.2,
+          1.7
+        ],
+        "target": [
+          0.0,
+          17.75,
+          1.62
+        ]
+      },
+      "end": {
+        "loc": [
+          -0.5,
+          16.38,
+          1.7
+        ],
+        "target": [
+          0.0,
+          17.75,
+          1.62
+        ]
+      }
+    },
+    {
+      "id": "F09",
+      "frames_displayed": [
+        456,
+        515
+      ],
+      "frames_blender": [
+        457,
+        516
+      ],
+      "lens_mm": 27,
+      "sensor": "36 mm vertical fit",
+      "fstop": 8.0,
+      "start": {
+        "loc": [
+          0.0,
+          -3.2,
+          1.55
+        ],
+        "target": [
+          0.0,
+          16.0,
+          3.5
+        ]
+      },
+      "end": {
+        "loc": [
+          0.0,
+          -8.6,
+          1.62
+        ],
+        "target": [
+          0.0,
+          16.0,
+          3.5
+        ]
+      }
+    }
+  ],
+  "adjustments": [],
+  "assumptions_unverified": [
+    "Supplied: V21.4 prompt/JSON and the V21.2 master storyboard only. Not supplied: original V21 frames, Vigaro packshots/product sheet, 11-1 (1).webp switch, official wordmark file, rope light packshot, Tiny Star R1_1_1.png/YELLOW.jpg, star inspiration photo, end artwork, any CAD or site survey.",
+    "Villa massing (12 m frontage, 2.5 m veranda, 0.45 m plinth, 3.0 m veranda height, upper malika 7.6 m wide, 28/30 deg hipped roofs, front gable 2.7 m wide), pillar count and spacing, drive width 3.5 m, gate piers 1.45 m at +/-2.1 m: proportion estimates from storyboard F01/F04/F09, not measured.",
+    "Vigaro: ~0.55 m overall, canopy 0.47 m dia; petals/teardrops/enclosure shapes are by eye from the storyboard reference strip. Logo is NOT modelled: Vigaro_*_LOGO_TRACK_LOCATOR marks where the genuine source wordmark must be tracked in post.",
+    "Light powers (rope 6 W/m Blender area proxy, Vigaro 3 W yellow + 2 W blue points, emission strengths) are look-dev values, not photometry.",
+    "Switch: 120 x 86 mm plate, 22 x 62 mm rockers, 1.55 m centre height, +/-2.6 deg travel and direction are unverified; the brief requires measured OFF/ON states before approval.",
+    "Tiny Star: 180.6 mm pitch, 9 mm stalks, 5.4 mm tips, twisted pair: proxies (same as HSM build).",
+    "Actors are hidden blocking proxies; castless plates only."
+  ]
+}

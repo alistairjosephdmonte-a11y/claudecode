@@ -1,0 +1,123 @@
+{
+  "emitters_f000": {
+    "materials": {},
+    "lights": {
+      "Twilight_Sky_Fill_Sun": 0.25
+    }
+  },
+  "emitters_f167": {
+    "materials": {},
+    "lights": {
+      "Twilight_Sky_Fill_Sun": 0.25
+    }
+  },
+  "emitters_f168": {
+    "materials": {
+      "MAT_GableStar_LED_WarmYellow": 60.0,
+      "MAT_LED_Rope_Light_WarmWhite": 40.0,
+      "MAT_TinyStar_Tip_WarmYellow": 60.0,
+      "MAT_Vigaro_Lower_Teardrop_Blue": 30.0,
+      "MAT_Vigaro_Upper_Petal_Yellow": 28.0
+    },
+    "lights": {
+      "Rope_Light_Area_Front": 80.4,
+      "Rope_Light_Area_Upper": 51.6,
+      "Twilight_Sky_Fill_Sun": 0.25,
+      "Vigaro_L_Lower_Blue_Point": 2.0,
+      "Vigaro_L_Upper_Yellow_Point": 3.0,
+      "Vigaro_R_Lower_Blue_Point": 2.0,
+      "Vigaro_R_Upper_Yellow_Point": 3.0
+    }
+  },
+  "emitters_f515": {
+    "materials": {
+      "MAT_GableStar_LED_WarmYellow": 60.0,
+      "MAT_LED_Rope_Light_WarmWhite": 40.0,
+      "MAT_TinyStar_Tip_WarmYellow": 60.0,
+      "MAT_Vigaro_Lower_Teardrop_Blue": 30.0,
+      "MAT_Vigaro_Upper_Petal_Yellow": 28.0
+    },
+    "lights": {
+      "Rope_Light_Area_Front": 80.4,
+      "Rope_Light_Area_Upper": 51.6,
+      "Twilight_Sky_Fill_Sun": 0.25,
+      "Vigaro_L_Lower_Blue_Point": 2.0,
+      "Vigaro_L_Upper_Yellow_Point": 3.0,
+      "Vigaro_R_Lower_Blue_Point": 2.0,
+      "Vigaro_R_Upper_Yellow_Point": 3.0
+    }
+  },
+  "f167_controlled_emitters": 0,
+  "rocker_right_deg": {
+    "0": 2.6,
+    "148": 2.6,
+    "155": 2.6,
+    "160": 2.4345,
+    "167": 0.312,
+    "168": -2.6,
+    "175": -2.6,
+    "183": -2.6,
+    "191": -2.6,
+    "515": -2.6
+  },
+  "rocker_on_latch_f168_equals_f191": true,
+  "left_rockers_static": true,
+  "gate_leaves_animated": [],
+  "F06_vigaro_R_frame_fraction": {
+    "276": {
+      "u": [
+        0.253,
+        0.812
+      ],
+      "v": [
+        0.475,
+        0.8
+      ],
+      "height_fraction": 0.325
+    },
+    "335": {
+      "u": [
+        0.239,
+        0.829
+      ],
+      "v": [
+        0.474,
+        0.818
+      ],
+      "height_fraction": 0.344
+    }
+  },
+  "F04_house_and_both_vigaro_in_frame": {
+    "vigaro_L": {
+      "u": [
+        -0.044,
+        0.094
+      ],
+      "v": [
+        0.418,
+        0.49
+      ]
+    },
+    "vigaro_R": {
+      "u": [
+        0.906,
+        1.044
+      ],
+      "v": [
+        0.418,
+        0.49
+      ]
+    },
+    "gable_star": {
+      "u": [
+        0.471,
+        0.529
+      ],
+      "v": [
+        0.619,
+        0.649
+      ]
+    }
+  },
+  "tiny_star_tip_vertex_total": 26166
+}
