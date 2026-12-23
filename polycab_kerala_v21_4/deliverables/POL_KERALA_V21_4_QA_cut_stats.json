@@ -1,0 +1,11 @@
+{
+  "off_frame": 167,
+  "on_frame": 168,
+  "off_file": "f167_F03.png",
+  "on_file": "f168_F04.png",
+  "mean_luma_off": 72.49,
+  "mean_luma_on": 134.66,
+  "same_size": true,
+  "mean_abs_diff": 79.61,
+  "note": "different cameras if the cut lands on a shot change (Kerala F03 -> F04)"
+}

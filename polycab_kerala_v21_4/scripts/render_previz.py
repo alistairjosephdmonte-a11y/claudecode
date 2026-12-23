@@ -39,7 +39,7 @@ if args[0].endswith("cam"):
     for mk in sc.timeline_markers:
         mk.camera = None
     bpy.data.collections["ACTOR_PROXIES"].hide_render = False      # show only the fingertip contact proxy
-    for o in bpy.data.collections["ACTOR_PROXIES"].all_objects:
+    for o in [o for o in bpy.data.objects if o.name.startswith("PROXY_")]:
         o.hide_render = "Index_Tip" not in o.name
 
 
